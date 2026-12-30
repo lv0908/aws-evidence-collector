@@ -1,0 +1,25 @@
+{
+  "call": 26,
+  "service": "sso-admin",
+  "region": "eu-west-1",
+  "operation": "list_instances",
+  "parameters": {},
+  "cli_equivalent": "aws sso-admin list-instances --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 22,
+  "status": "ok",
+  "used_by_controls": [
+    "UA-06"
+  ],
+  "response": {
+    "Instances": [
+      {
+        "InstanceArn": "arn:aws:sso:::instance/ssoins-hqymz5t6doksg6or",
+        "IdentityStoreId": "d-k3lavxn1ct",
+        "OwnerAccountId": "123456789012",
+        "CreatedDate": "2026-12-30T18:19:13.891940+00:00",
+        "Status": "ACTIVE"
+      }
+    ]
+  }
+}

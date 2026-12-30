@@ -1,0 +1,24 @@
+{
+  "call": 22,
+  "service": "iam",
+  "region": "global",
+  "operation": "get_login_profile",
+  "parameters": {
+    "UserName": "alice"
+  },
+  "cli_equivalent": "aws iam get-login-profile --user-name alice",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 1,
+  "status": "ok",
+  "used_by_controls": [
+    "UA-04",
+    "UA-07"
+  ],
+  "response": {
+    "LoginProfile": {
+      "UserName": "alice",
+      "CreateDate": "2026-12-30T18:19:13.382325+00:00",
+      "PasswordResetRequired": false
+    }
+  }
+}

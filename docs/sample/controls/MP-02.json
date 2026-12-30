@@ -1,0 +1,28 @@
+{
+  "id": "MP-02",
+  "title": "Malware scanning covers running workloads",
+  "area": "Malware protection",
+  "status": "FAIL",
+  "description": "In regions with running EC2 instances, GuardDuty Malware Protection for EC2 (EBS_MALWARE_PROTECTION) or Runtime Monitoring is enabled.",
+  "remediation": "Enable Malware Protection for EC2 or Runtime Monitoring in GuardDuty for each region with workloads.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "GuardDuty features",
+      "region": "eu-west-1",
+      "detail": "1 running instance(s), but no malware scanning feature is enabled"
+    }
+  ],
+  "evidence": [
+    "raw/0014_ec2_eu-west-1_describe_instances.json",
+    "raw/0029_guardduty_eu-west-1_list_detectors.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.0
+}

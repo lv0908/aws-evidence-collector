@@ -1,0 +1,27 @@
+{
+  "id": "SU-02",
+  "title": "Managed instances are patch compliant",
+  "area": "Security update management",
+  "status": "ERROR",
+  "description": "SSM Patch Manager reports every scanned instance as COMPLIANT.",
+  "remediation": "Run a patch baseline Install operation (for example through a maintenance window) and fix instances that stay non-compliant.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INFO": 0,
+    "ERROR": 1
+  },
+  "items": [
+    {
+      "status": "ERROR",
+      "resource": "ssm:list_resource_compliance_summaries",
+      "region": "eu-west-1",
+      "detail": "NotImplementedError: The list_resource_compliance_summaries action has not been implemented"
+    }
+  ],
+  "evidence": [
+    "raw/0016_ssm_eu-west-1_list_resource_compliance_summaries.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.002
+}

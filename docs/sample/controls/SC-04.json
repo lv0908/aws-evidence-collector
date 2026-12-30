@@ -1,0 +1,27 @@
+{
+  "id": "SC-04",
+  "title": "S3 buckets refuse unencrypted (HTTP) requests",
+  "area": "Secure configuration",
+  "status": "FAIL",
+  "description": "The bucket policy has a Deny statement for aws:SecureTransport = false, so data can only be read or written over TLS.",
+  "remediation": "Add a Deny statement with the condition Bool aws:SecureTransport false to the bucket policy.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "aec-demo-data",
+      "region": "eu-west-1",
+      "detail": "no bucket policy, so HTTP requests are not refused"
+    }
+  ],
+  "evidence": [
+    "raw/0009_s3_eu-west-1_get_bucket_policy.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.002
+}

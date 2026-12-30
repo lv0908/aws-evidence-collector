@@ -1,0 +1,19 @@
+{
+  "call": 1,
+  "service": "sts",
+  "region": "global",
+  "operation": "get_caller_identity",
+  "parameters": {},
+  "cli_equivalent": "aws sts get-caller-identity",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 39,
+  "status": "ok",
+  "used_by_controls": [
+    "setup"
+  ],
+  "response": {
+    "UserId": "AKIAIOSFODNN7EXAMPLE",
+    "Account": "123456789012",
+    "Arn": "arn:aws:sts::123456789012:user/moto"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "call": 34,
+  "service": "elbv2",
+  "region": "eu-west-1",
+  "operation": "describe_load_balancers",
+  "parameters": {},
+  "cli_equivalent": "aws elbv2 describe-load-balancers --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 279,
+  "status": "ok",
+  "used_by_controls": [
+    "LG-04"
+  ],
+  "response": {
+    "LoadBalancers": []
+  }
+}

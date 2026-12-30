@@ -1,0 +1,28 @@
+{
+  "id": "SC-06",
+  "title": "RDS storage is encrypted",
+  "area": "Secure configuration",
+  "status": "FAIL",
+  "description": "Every RDS instance and Aurora cluster has StorageEncrypted set.",
+  "remediation": "Encryption can't be turned on in place. Restore an encrypted copy from a snapshot and switch over.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "instance demo-db",
+      "region": "eu-west-1",
+      "detail": "not encrypted"
+    }
+  ],
+  "evidence": [
+    "raw/0012_rds_eu-west-1_describe_db_clusters.json",
+    "raw/0013_rds_eu-west-1_describe_db_instances.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.029
+}

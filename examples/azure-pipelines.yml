@@ -1,0 +1,38 @@
+# Monthly evidence run in Azure DevOps.
+# Needs the AWS Toolkit for Azure DevOps extension and an AWS service connection
+# (here called "aws-audit") whose role has the read-only policy from
+# iam/evidence-collector-readonly.json (or SecurityAudit).
+trigger: none
+
+schedules:
+  - cron: "0 6 1 * *"
+    displayName: Monthly evidence
+    branches:
+      include: [main]
+    always: true
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+
+  - script: pip install git+https://github.com/lv0908/aws-evidence-collector.git
+    displayName: Install
+
+  - task: AWSShellScript@1
+    displayName: Collect evidence
+    inputs:
+      awsCredentials: aws-audit
+      regionName: eu-west-1
+      scriptType: inline
+      inlineScript: |
+        aws-evidence-collector --region eu-west-1 --region eu-west-2 \
+          --output "$(Build.ArtifactStagingDirectory)/evidence" --zip
+
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: $(Build.ArtifactStagingDirectory)/evidence.zip
+      artifact: aws-evidence

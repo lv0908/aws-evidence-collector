@@ -1,0 +1,29 @@
+{
+  "id": "UA-04",
+  "title": "IAM users with a console password have MFA",
+  "area": "User access control",
+  "status": "FAIL",
+  "description": "Every IAM user who can sign in to the console has an MFA device.",
+  "remediation": "Add MFA for each user, or move people to IAM Identity Center and remove their IAM users.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "user alice",
+      "region": "global",
+      "detail": "console password without MFA"
+    }
+  ],
+  "evidence": [
+    "raw/0021_iam_global_list_users.json",
+    "raw/0022_iam_global_get_login_profile.json",
+    "raw/0023_iam_global_list_mfa_devices.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.006
+}

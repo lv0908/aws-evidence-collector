@@ -1,0 +1,18 @@
+{
+  "call": 37,
+  "service": "backup",
+  "region": "eu-west-1",
+  "operation": "list_protected_resources",
+  "parameters": {},
+  "cli_equivalent": "aws backup list-protected-resources --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 3,
+  "status": "error",
+  "used_by_controls": [
+    "BK-02"
+  ],
+  "error": {
+    "code": "404",
+    "message": "Not yet implemented"
+  }
+}

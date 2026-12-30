@@ -1,0 +1,29 @@
+{
+  "id": "SC-02",
+  "title": "S3 buckets block public access",
+  "area": "Secure configuration",
+  "status": "FAIL",
+  "description": "Each bucket is protected by Block Public Access, either its own settings or the account-level ones.",
+  "remediation": "Turn on Block Public Access on the bucket, or on the whole account (SC-01).",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "aec-demo-data",
+      "region": "eu-west-1",
+      "detail": "no Block Public Access settings on the bucket or account"
+    }
+  ],
+  "evidence": [
+    "raw/0005_s3_us-east-1_list_buckets.json",
+    "raw/0006_s3_us-east-1_get_bucket_location.json",
+    "raw/0007_s3_eu-west-1_get_public_access_block.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.045
+}

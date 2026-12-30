@@ -1,0 +1,27 @@
+{
+  "id": "LG-01",
+  "title": "CloudTrail records all regions",
+  "area": "Logging and monitoring",
+  "status": "FAIL",
+  "description": "At least one multi-region CloudTrail trail exists and is logging, so API activity in every region is kept.",
+  "remediation": "Create a multi-region trail (or an organization trail) that writes to a protected S3 bucket.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "CloudTrail",
+      "region": "global",
+      "detail": "no multi-region trail is logging"
+    }
+  ],
+  "evidence": [
+    "raw/0031_cloudtrail_eu-west-1_describe_trails.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.024
+}

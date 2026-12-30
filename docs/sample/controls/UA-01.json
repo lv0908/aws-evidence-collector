@@ -1,0 +1,27 @@
+{
+  "id": "UA-01",
+  "title": "Root user has MFA",
+  "area": "User access control",
+  "status": "FAIL",
+  "description": "The account root user has multi-factor authentication turned on.",
+  "remediation": "Sign in as root and add an MFA device (a hardware key or authenticator app).",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "root user",
+      "region": "global",
+      "detail": "MFA is off"
+    }
+  ],
+  "evidence": [
+    "raw/0019_iam_global_get_account_summary.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.003
+}

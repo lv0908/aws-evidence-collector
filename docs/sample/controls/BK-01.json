@@ -1,0 +1,28 @@
+{
+  "id": "BK-01",
+  "title": "AWS Backup plans exist where there is data",
+  "area": "Backup and recovery",
+  "status": "FAIL",
+  "description": "Each region with RDS databases or EBS volumes has at least one AWS Backup plan.",
+  "remediation": "Create a backup plan with a schedule and retention that match your recovery needs, and assign resources to it by tag.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "AWS Backup",
+      "region": "eu-west-1",
+      "detail": "no backup plans, but the region has RDS or EBS data"
+    }
+  ],
+  "evidence": [
+    "raw/0013_rds_eu-west-1_describe_db_instances.json",
+    "raw/0036_backup_eu-west-1_list_backup_plans.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.072
+}

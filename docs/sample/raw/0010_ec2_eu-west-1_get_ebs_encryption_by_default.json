@@ -1,0 +1,17 @@
+{
+  "call": 10,
+  "service": "ec2",
+  "region": "eu-west-1",
+  "operation": "get_ebs_encryption_by_default",
+  "parameters": {},
+  "cli_equivalent": "aws ec2 get-ebs-encryption-by-default --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 1,
+  "status": "ok",
+  "used_by_controls": [
+    "SC-05"
+  ],
+  "response": {
+    "EbsEncryptionByDefault": false
+  }
+}

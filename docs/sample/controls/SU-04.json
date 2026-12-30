@@ -1,0 +1,27 @@
+{
+  "id": "SU-04",
+  "title": "RDS minor version upgrades are automatic",
+  "area": "Security update management",
+  "status": "PASS",
+  "description": "RDS instances have AutoMinorVersionUpgrade turned on, so engine security fixes are applied in the maintenance window.",
+  "remediation": "Turn on auto minor version upgrade, or document how engine patches are applied instead.",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "PASS",
+      "resource": "instance demo-db",
+      "region": "eu-west-1",
+      "detail": "postgres 9.3.3, auto minor upgrade on"
+    }
+  ],
+  "evidence": [
+    "raw/0013_rds_eu-west-1_describe_db_instances.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.0
+}

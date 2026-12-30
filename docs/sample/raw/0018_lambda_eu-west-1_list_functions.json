@@ -1,0 +1,54 @@
+{
+  "call": 18,
+  "service": "lambda",
+  "region": "eu-west-1",
+  "operation": "list_functions",
+  "parameters": {},
+  "cli_equivalent": "aws lambda list-functions --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 9,
+  "status": "ok",
+  "used_by_controls": [
+    "SU-05"
+  ],
+  "response": {
+    "Functions": [
+      {
+        "FunctionName": "legacy",
+        "FunctionArn": "arn:aws:lambda:eu-west-1:123456789012:function:legacy",
+        "Runtime": "python3.8",
+        "Role": "arn:aws:iam::123456789012:role/fn",
+        "Handler": "x.handler",
+        "CodeSize": 22,
+        "Description": "",
+        "Timeout": 3,
+        "MemorySize": 128,
+        "LastModified": "2026-12-30T18:19:13.472128000Z",
+        "CodeSha256": "hznHbmgfkAkjuQDJ3w73XPQh05yrtUZQxLmtGbanbYU=",
+        "Version": "$LATEST",
+        "Environment": {
+          "Variables": {
+            "DB_PASSWORD": "<redacted>"
+          }
+        },
+        "TracingConfig": {
+          "Mode": "PassThrough"
+        },
+        "Layers": [],
+        "State": "Active",
+        "LastUpdateStatus": "Successful",
+        "PackageType": "Zip",
+        "Architectures": [
+          "x86_64"
+        ],
+        "EphemeralStorage": {
+          "Size": 512
+        },
+        "SnapStart": {
+          "ApplyOn": "None",
+          "OptimizationStatus": "Off"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "call": 24,
+  "service": "iam",
+  "region": "global",
+  "operation": "list_access_keys",
+  "parameters": {
+    "UserName": "alice"
+  },
+  "cli_equivalent": "aws iam list-access-keys --user-name alice",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 1,
+  "status": "ok",
+  "used_by_controls": [
+    "UA-05"
+  ],
+  "response": {
+    "AccessKeyMetadata": [
+      {
+        "UserName": "alice",
+        "AccessKeyId": "AKIARZPUZDIKJBMBOUK6",
+        "Status": "Active",
+        "CreateDate": "2026-12-30T18:19:13.386552+00:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "call": 38,
+  "service": "s3",
+  "region": "eu-west-1",
+  "operation": "get_bucket_versioning",
+  "parameters": {
+    "Bucket": "aec-demo-data"
+  },
+  "cli_equivalent": "aws s3api get-bucket-versioning --bucket aec-demo-data --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 2,
+  "status": "ok",
+  "used_by_controls": [
+    "BK-04"
+  ],
+  "response": {}
+}

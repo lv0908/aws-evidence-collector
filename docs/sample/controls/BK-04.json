@@ -1,0 +1,27 @@
+{
+  "id": "BK-04",
+  "title": "S3 versioning is reviewed",
+  "area": "Backup and recovery",
+  "status": "INFO",
+  "description": "Shows the versioning state of every bucket. Versioning lets deleted or overwritten objects be recovered. Buckets without it are INFO, since some (temporary or log buckets) don't need it.",
+  "remediation": "Turn on versioning, with a lifecycle rule to expire old versions, for buckets that hold data you can't recreate.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INFO": 1,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "INFO",
+      "resource": "aec-demo-data",
+      "region": "eu-west-1",
+      "detail": "versioning never enabled"
+    }
+  ],
+  "evidence": [
+    "raw/0038_s3_eu-west-1_get_bucket_versioning.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.002
+}

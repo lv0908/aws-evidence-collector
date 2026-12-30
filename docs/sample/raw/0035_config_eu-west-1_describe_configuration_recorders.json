@@ -1,0 +1,17 @@
+{
+  "call": 35,
+  "service": "config",
+  "region": "eu-west-1",
+  "operation": "describe_configuration_recorders",
+  "parameters": {},
+  "cli_equivalent": "aws config describe-configuration-recorders --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 33,
+  "status": "ok",
+  "used_by_controls": [
+    "LG-05"
+  ],
+  "response": {
+    "ConfigurationRecorders": []
+  }
+}

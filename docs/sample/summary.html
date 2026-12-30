@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AWS compliance evidence - 123456789012</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:2rem auto;max-width:1200px;padding:0 1rem;color:#1f2328}
+h1{margin-bottom:.2rem}h2{margin-top:2rem;border-bottom:1px solid #d0d7de;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1rem;font-size:.9rem}
+th,td{border:1px solid #d0d7de;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#f6f8fa}.meta td:first-child{font-weight:600;width:12rem}
+.s{display:inline-block;padding:.05rem .45rem;border-radius:.6rem;font-weight:600;font-size:.8rem;color:#fff}
+.PASS{background:#1a7f37}.FAIL{background:#cf222e}.INFO{background:#57606a}.ERROR{background:#9a6700}
+.cards{display:flex;gap:.8rem;margin:1rem 0}.card{flex:1;border:1px solid #d0d7de;border-radius:.4rem;padding:.6rem;text-align:center}
+.card b{display:block;font-size:1.6rem}.note{background:#f6f8fa;border-left:4px solid #57606a;padding:.6rem;font-size:.9rem}
+details{margin:.4rem 0}summary{cursor:pointer}code{font-size:.85rem}
+</style></head><body>
+<h1>AWS compliance evidence</h1>
+<table class="meta">
+<tr><td>Account</td><td>123456789012</td></tr>
+<tr><td>Regions</td><td>eu-west-1</td></tr>
+<tr><td>Collected by</td><td>arn:aws:sts::123456789012:user/moto</td></tr>
+<tr><td>Started</td><td>2026-12-30T09:00:00Z</td></tr>
+<tr><td>Finished</td><td>2026-12-30T09:00:00Z</td></tr>
+<tr><td>Tool</td><td>aws-evidence-collector 0.1.0</td></tr>
+<tr><td>AWS calls made</td><td>38</td></tr>
+</table>
+<div class="cards">
+<div class="card"><b>4</b><span class="s PASS">PASS</span></div>
+<div class="card"><b>25</b><span class="s FAIL">FAIL</span></div>
+<div class="card"><b>3</b><span class="s INFO">INFO</span></div>
+<div class="card"><b>4</b><span class="s ERROR">ERROR</span></div>
+</div>
+<p class="note">Controls are grouped under the five Cyber Essentials technical areas as a guide, plus logging and backups. This is not an official Cyber Essentials tool, and a PASS here is not a certification. Review the raw evidence before relying on a result.</p>
+<h2>By area</h2><table><tr><th>Area</th><th>Controls</th><th>Pass</th><th>Fail</th><th>Info</th><th>Error</th></tr>
+<tr><td>Firewalls <small>(Cyber Essentials)</small></td><td>3</td><td>1</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>Secure configuration <small>(Cyber Essentials)</small></td><td>8</td><td>0</td><td>8</td><td>0</td><td>0</td></tr>
+<tr><td>Security update management <small>(Cyber Essentials)</small></td><td>5</td><td>1</td><td>1</td><td>0</td><td>3</td></tr>
+<tr><td>User access control <small>(Cyber Essentials)</small></td><td>8</td><td>2</td><td>5</td><td>1</td><td>0</td></tr>
+<tr><td>Malware protection <small>(Cyber Essentials)</small></td><td>3</td><td>0</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>Logging and monitoring <small>(good practice)</small></td><td>5</td><td>0</td><td>4</td><td>1</td><td>0</td></tr>
+<tr><td>Backup and recovery <small>(good practice)</small></td><td>4</td><td>0</td><td>2</td><td>1</td><td>1</td></tr>
+</table><h2>Controls</h2><table><tr><th>ID</th><th>Area</th><th>Control</th><th>Status</th><th>Items</th></tr>
+<tr><td><a href="#FW-01">FW-01</a></td><td>Firewalls</td><td>No admin or database ports open to the internet</td><td><span class="s FAIL">FAIL</span></td><td>1 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#FW-02">FW-02</a></td><td>Firewalls</td><td>Default security groups block all traffic</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#FW-03">FW-03</a></td><td>Firewalls</td><td>Other ports open to the internet are reviewed</td><td><span class="s PASS">PASS</span></td><td>1 pass, 0 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SC-01">SC-01</a></td><td>Secure configuration</td><td>S3 Block Public Access is on for the account</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SC-02">SC-02</a></td><td>Secure configuration</td><td>S3 buckets block public access</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SC-03">SC-03</a></td><td>Secure configuration</td><td>S3 buckets have default encryption</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SC-04">SC-04</a></td><td>Secure configuration</td><td>S3 buckets refuse unencrypted (HTTP) requests</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SC-05">SC-05</a></td><td>Secure configuration</td><td>EBS volumes are encrypted</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 3 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SC-06">SC-06</a></td><td>Secure configuration</td><td>RDS storage is encrypted</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SC-07">SC-07</a></td><td>Secure configuration</td><td>RDS instances are not publicly accessible</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SC-08">SC-08</a></td><td>Secure configuration</td><td>EC2 instances require IMDSv2</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SU-01">SU-01</a></td><td>Security update management</td><td>EC2 instances are managed by Systems Manager</td><td><span class="s ERROR">ERROR</span></td><td>0 pass, 0 fail, 0 info, 1 error</td></tr>
+<tr><td><a href="#SU-02">SU-02</a></td><td>Security update management</td><td>Managed instances are patch compliant</td><td><span class="s ERROR">ERROR</span></td><td>0 pass, 0 fail, 0 info, 1 error</td></tr>
+<tr><td><a href="#SU-03">SU-03</a></td><td>Security update management</td><td>No critical or high vulnerabilities open longer than 14 days</td><td><span class="s ERROR">ERROR</span></td><td>0 pass, 0 fail, 0 info, 1 error</td></tr>
+<tr><td><a href="#SU-04">SU-04</a></td><td>Security update management</td><td>RDS minor version upgrades are automatic</td><td><span class="s PASS">PASS</span></td><td>1 pass, 0 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#SU-05">SU-05</a></td><td>Security update management</td><td>Lambda functions use supported runtimes</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#UA-01">UA-01</a></td><td>User access control</td><td>Root user has MFA</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#UA-02">UA-02</a></td><td>User access control</td><td>Root user has no access keys</td><td><span class="s PASS">PASS</span></td><td>1 pass, 0 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#UA-03">UA-03</a></td><td>User access control</td><td>Root user is not used day to day</td><td><span class="s INFO">INFO</span></td><td>0 pass, 0 fail, 1 info, 0 error</td></tr>
+<tr><td><a href="#UA-04">UA-04</a></td><td>User access control</td><td>IAM users with a console password have MFA</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#UA-05">UA-05</a></td><td>User access control</td><td>IAM user access keys are rotated and in use</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#UA-06">UA-06</a></td><td>User access control</td><td>People sign in through IAM Identity Center</td><td><span class="s PASS">PASS</span></td><td>1 pass, 0 fail, 1 info, 0 error</td></tr>
+<tr><td><a href="#UA-07">UA-07</a></td><td>User access control</td><td>Password policy meets the minimum length</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#UA-08">UA-08</a></td><td>User access control</td><td>No IAM user has admin rights attached directly</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#MP-01">MP-01</a></td><td>Malware protection</td><td>GuardDuty is on in every region</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#MP-02">MP-02</a></td><td>Malware protection</td><td>Malware scanning covers running workloads</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#MP-03">MP-03</a></td><td>Malware protection</td><td>Inspector scans EC2 instances and container images</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#LG-01">LG-01</a></td><td>Logging and monitoring</td><td>CloudTrail records all regions</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#LG-02">LG-02</a></td><td>Logging and monitoring</td><td>CloudTrail log files are validated and encrypted</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#LG-03">LG-03</a></td><td>Logging and monitoring</td><td>VPC flow logs are on</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#LG-04">LG-04</a></td><td>Logging and monitoring</td><td>Load balancer access logs are on</td><td><span class="s INFO">INFO</span></td><td>0 pass, 0 fail, 1 info, 0 error</td></tr>
+<tr><td><a href="#LG-05">LG-05</a></td><td>Logging and monitoring</td><td>AWS Config is recording</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#BK-01">BK-01</a></td><td>Backup and recovery</td><td>AWS Backup plans exist where there is data</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#BK-02">BK-02</a></td><td>Backup and recovery</td><td>Databases and instances have an AWS Backup recovery point</td><td><span class="s ERROR">ERROR</span></td><td>0 pass, 0 fail, 0 info, 1 error</td></tr>
+<tr><td><a href="#BK-03">BK-03</a></td><td>Backup and recovery</td><td>RDS automated backups are kept at least 7 days</td><td><span class="s FAIL">FAIL</span></td><td>0 pass, 1 fail, 0 info, 0 error</td></tr>
+<tr><td><a href="#BK-04">BK-04</a></td><td>Backup and recovery</td><td>S3 versioning is reviewed</td><td><span class="s INFO">INFO</span></td><td>0 pass, 0 fail, 1 info, 0 error</td></tr>
+</table><h2>Details</h2>
+<h3 id="FW-01">FW-01: No admin or database ports open to the internet <span class="s FAIL">FAIL</span></h3>
+<p>Security groups must not allow SSH, RDP, database or other management ports from 0.0.0.0/0 or ::/0.</p><p><b>How to fix a FAIL:</b> Remove the rule, or limit it to known IP ranges. Use SSM Session Manager or a VPN for admin access.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s PASS">PASS</span></td><td>eu-west-1</td><td>sg-ea82b9c05d8bb0385 (default)</td><td>no admin ports open to the internet</td></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>sg-b97dd5048a6821557 (admin)</td><td>RDP (3389) open to 0.0.0.0/0</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0003_ec2_eu-west-1_describe_security_groups.json"><code>raw/0003_ec2_eu-west-1_describe_security_groups.json</code></a></li></ul></details>
+<h3 id="FW-02">FW-02: Default security groups block all traffic <span class="s FAIL">FAIL</span></h3>
+<p>The default security group of each VPC should have no inbound or outbound rules, so nothing ends up in it by accident.</p><p><b>How to fix a FAIL:</b> Remove all rules from the default security group and use named groups instead.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>sg-ea82b9c05d8bb0385 (default, vpc-1ceb1b3052ff8c8a1)</td><td>0 inbound and 1 outbound rule(s)</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0003_ec2_eu-west-1_describe_security_groups.json"><code>raw/0003_ec2_eu-west-1_describe_security_groups.json</code></a></li></ul></details>
+<h3 id="FW-03">FW-03: Other ports open to the internet are reviewed <span class="s PASS">PASS</span></h3>
+<p>Lists every other port open to 0.0.0.0/0 or ::/0. Ports 80 and 443 are reported as INFO, since they are normal for a public load balancer.</p><p><b>How to fix a FAIL:</b> Close ports that don&#x27;t need to be public, or put the service behind a load balancer.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s PASS">PASS</span></td><td>eu-west-1</td><td>security groups</td><td>no other ports open to the internet</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0003_ec2_eu-west-1_describe_security_groups.json"><code>raw/0003_ec2_eu-west-1_describe_security_groups.json</code></a></li></ul></details>
+<h3 id="SC-01">SC-01: S3 Block Public Access is on for the account <span class="s FAIL">FAIL</span></h3>
+<p>All four account-level S3 Block Public Access settings should be on, so no bucket can be made public by mistake.</p><p><b>How to fix a FAIL:</b> Turn on all four settings under S3 &gt; Block Public Access settings for this account.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>global</td><td>account 123456789012</td><td>account-level Block Public Access is not set</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0004_s3control_global_get_public_access_block.json"><code>raw/0004_s3control_global_get_public_access_block.json</code></a></li></ul></details>
+<h3 id="SC-02">SC-02: S3 buckets block public access <span class="s FAIL">FAIL</span></h3>
+<p>Each bucket is protected by Block Public Access, either its own settings or the account-level ones.</p><p><b>How to fix a FAIL:</b> Turn on Block Public Access on the bucket, or on the whole account (SC-01).</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>aec-demo-data</td><td>no Block Public Access settings on the bucket or account</td></tr>
+</table>
+<details><summary>Evidence (3 file(s))</summary><ul><li><a href="raw/0005_s3_us-east-1_list_buckets.json"><code>raw/0005_s3_us-east-1_list_buckets.json</code></a></li><li><a href="raw/0006_s3_us-east-1_get_bucket_location.json"><code>raw/0006_s3_us-east-1_get_bucket_location.json</code></a></li><li><a href="raw/0007_s3_eu-west-1_get_public_access_block.json"><code>raw/0007_s3_eu-west-1_get_public_access_block.json</code></a></li></ul></details>
+<h3 id="SC-03">SC-03: S3 buckets have default encryption <span class="s FAIL">FAIL</span></h3>
+<p>Each bucket encrypts new objects by default (SSE-S3 or SSE-KMS). AWS has applied SSE-S3 to new buckets since January 2023, so a FAIL usually means an old bucket.</p><p><b>How to fix a FAIL:</b> Set default encryption on the bucket, with SSE-KMS where you need key control.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>aec-demo-data</td><td>no default encryption</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0008_s3_eu-west-1_get_bucket_encryption.json"><code>raw/0008_s3_eu-west-1_get_bucket_encryption.json</code></a></li></ul></details>
+<h3 id="SC-04">SC-04: S3 buckets refuse unencrypted (HTTP) requests <span class="s FAIL">FAIL</span></h3>
+<p>The bucket policy has a Deny statement for aws:SecureTransport = false, so data can only be read or written over TLS.</p><p><b>How to fix a FAIL:</b> Add a Deny statement with the condition Bool aws:SecureTransport false to the bucket policy.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>aec-demo-data</td><td>no bucket policy, so HTTP requests are not refused</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0009_s3_eu-west-1_get_bucket_policy.json"><code>raw/0009_s3_eu-west-1_get_bucket_policy.json</code></a></li></ul></details>
+<h3 id="SC-05">SC-05: EBS volumes are encrypted <span class="s FAIL">FAIL</span></h3>
+<p>EBS encryption by default is on in each region, and no existing volume is unencrypted.</p><p><b>How to fix a FAIL:</b> Turn on EBS encryption by default (EC2 &gt; Settings). Existing volumes must be copied through an encrypted snapshot.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>EBS encryption by default</td><td>off</td></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>vol-ddf108e94af0c5cc5</td><td>unencrypted 8 GiB volume, not attached</td></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>vol-5b587dfdf1d6355ae</td><td>unencrypted 8 GiB volume, attached to i-c3f784f999390d2a9</td></tr>
+</table>
+<details><summary>Evidence (2 file(s))</summary><ul><li><a href="raw/0010_ec2_eu-west-1_get_ebs_encryption_by_default.json"><code>raw/0010_ec2_eu-west-1_get_ebs_encryption_by_default.json</code></a></li><li><a href="raw/0011_ec2_eu-west-1_describe_volumes.json"><code>raw/0011_ec2_eu-west-1_describe_volumes.json</code></a></li></ul></details>
+<h3 id="SC-06">SC-06: RDS storage is encrypted <span class="s FAIL">FAIL</span></h3>
+<p>Every RDS instance and Aurora cluster has StorageEncrypted set.</p><p><b>How to fix a FAIL:</b> Encryption can&#x27;t be turned on in place. Restore an encrypted copy from a snapshot and switch over.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>instance demo-db</td><td>not encrypted</td></tr>
+</table>
+<details><summary>Evidence (2 file(s))</summary><ul><li><a href="raw/0012_rds_eu-west-1_describe_db_clusters.json"><code>raw/0012_rds_eu-west-1_describe_db_clusters.json</code></a></li><li><a href="raw/0013_rds_eu-west-1_describe_db_instances.json"><code>raw/0013_rds_eu-west-1_describe_db_instances.json</code></a></li></ul></details>
+<h3 id="SC-07">SC-07: RDS instances are not publicly accessible <span class="s FAIL">FAIL</span></h3>
+<p>No RDS instance has PubliclyAccessible set, so databases have no public endpoint.</p><p><b>How to fix a FAIL:</b> Modify the instance to turn off public access and connect through the VPC.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>instance demo-db</td><td>PubliclyAccessible is true</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0013_rds_eu-west-1_describe_db_instances.json"><code>raw/0013_rds_eu-west-1_describe_db_instances.json</code></a></li></ul></details>
+<h3 id="SC-08">SC-08: EC2 instances require IMDSv2 <span class="s FAIL">FAIL</span></h3>
+<p>Running instances set HttpTokens = required, which blocks the SSRF-style credential theft that IMDSv1 allows.</p><p><b>How to fix a FAIL:</b> Set the instance metadata option HttpTokens to required (and in launch templates).</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>i-c3f784f999390d2a9</td><td>HttpTokens is optional (IMDSv1 allowed)</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0014_ec2_eu-west-1_describe_instances.json"><code>raw/0014_ec2_eu-west-1_describe_instances.json</code></a></li></ul></details>
+<h3 id="SU-01">SU-01: EC2 instances are managed by Systems Manager <span class="s ERROR">ERROR</span></h3>
+<p>Every running EC2 instance is registered with SSM and online, so it can be patched and its patch state reported.</p><p><b>How to fix a FAIL:</b> Install or start the SSM agent and attach an instance profile with AmazonSSMManagedInstanceCore.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s ERROR">ERROR</span></td><td>eu-west-1</td><td>ssm:describe_instance_information</td><td>NotImplementedError: The describe_instance_information action has not been implemented</td></tr>
+</table>
+<details><summary>Evidence (2 file(s))</summary><ul><li><a href="raw/0014_ec2_eu-west-1_describe_instances.json"><code>raw/0014_ec2_eu-west-1_describe_instances.json</code></a></li><li><a href="raw/0015_ssm_eu-west-1_describe_instance_information.json"><code>raw/0015_ssm_eu-west-1_describe_instance_information.json</code></a></li></ul></details>
+<h3 id="SU-02">SU-02: Managed instances are patch compliant <span class="s ERROR">ERROR</span></h3>
+<p>SSM Patch Manager reports every scanned instance as COMPLIANT.</p><p><b>How to fix a FAIL:</b> Run a patch baseline Install operation (for example through a maintenance window) and fix instances that stay non-compliant.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s ERROR">ERROR</span></td><td>eu-west-1</td><td>ssm:list_resource_compliance_summaries</td><td>NotImplementedError: The list_resource_compliance_summaries action has not been implemented</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0016_ssm_eu-west-1_list_resource_compliance_summaries.json"><code>raw/0016_ssm_eu-west-1_list_resource_compliance_summaries.json</code></a></li></ul></details>
+<h3 id="SU-03">SU-03: No critical or high vulnerabilities open longer than 14 days <span class="s ERROR">ERROR</span></h3>
+<p>Uses Amazon Inspector to count active critical and high findings, and lists resources with such findings first seen more than 14 days ago.</p><p><b>How to fix a FAIL:</b> Patch or rebuild affected instances and images within 14 days of a fix being released.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s ERROR">ERROR</span></td><td>eu-west-1</td><td>inspector2:list_finding_aggregations</td><td>404: Not yet implemented</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0017_inspector2_eu-west-1_list_finding_aggregations.json"><code>raw/0017_inspector2_eu-west-1_list_finding_aggregations.json</code></a></li></ul></details>
+<h3 id="SU-04">SU-04: RDS minor version upgrades are automatic <span class="s PASS">PASS</span></h3>
+<p>RDS instances have AutoMinorVersionUpgrade turned on, so engine security fixes are applied in the maintenance window.</p><p><b>How to fix a FAIL:</b> Turn on auto minor version upgrade, or document how engine patches are applied instead.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s PASS">PASS</span></td><td>eu-west-1</td><td>instance demo-db</td><td>postgres 9.3.3, auto minor upgrade on</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0013_rds_eu-west-1_describe_db_instances.json"><code>raw/0013_rds_eu-west-1_describe_db_instances.json</code></a></li></ul></details>
+<h3 id="SU-05">SU-05: Lambda functions use supported runtimes <span class="s FAIL">FAIL</span></h3>
+<p>No Lambda function uses a runtime that AWS has deprecated and no longer patches.</p><p><b>How to fix a FAIL:</b> Move the function to a supported runtime version and redeploy.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>legacy</td><td>deprecated runtime python3.8</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0018_lambda_eu-west-1_list_functions.json"><code>raw/0018_lambda_eu-west-1_list_functions.json</code></a></li></ul></details>
+<h3 id="UA-01">UA-01: Root user has MFA <span class="s FAIL">FAIL</span></h3>
+<p>The account root user has multi-factor authentication turned on.</p><p><b>How to fix a FAIL:</b> Sign in as root and add an MFA device (a hardware key or authenticator app).</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>global</td><td>root user</td><td>MFA is off</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0019_iam_global_get_account_summary.json"><code>raw/0019_iam_global_get_account_summary.json</code></a></li></ul></details>
+<h3 id="UA-02">UA-02: Root user has no access keys <span class="s PASS">PASS</span></h3>
+<p>The root user has no access keys. Root keys can&#x27;t be limited by IAM policy.</p><p><b>How to fix a FAIL:</b> Delete the root access keys and use roles or IAM Identity Center for programmatic access.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s PASS">PASS</span></td><td>global</td><td>root user</td><td>no root access keys</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0019_iam_global_get_account_summary.json"><code>raw/0019_iam_global_get_account_summary.json</code></a></li></ul></details>
+<h3 id="UA-03">UA-03: Root user is not used day to day <span class="s INFO">INFO</span></h3>
+<p>Reads the IAM credential report for the last time the root password or root keys were used. Use in the last 90 days is reported for review.</p><p><b>How to fix a FAIL:</b> Use root only for the few tasks that need it, and record why. Use named roles for everything else.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s INFO">INFO</span></td><td>global</td><td>credential report</td><td>no current credential report. Run &#x27;aws iam generate-credential-report&#x27; and collect again (this tool doesn&#x27;t generate it, because that is a write call)</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0020_iam_global_get_credential_report.json"><code>raw/0020_iam_global_get_credential_report.json</code></a></li></ul></details>
+<h3 id="UA-04">UA-04: IAM users with a console password have MFA <span class="s FAIL">FAIL</span></h3>
+<p>Every IAM user who can sign in to the console has an MFA device.</p><p><b>How to fix a FAIL:</b> Add MFA for each user, or move people to IAM Identity Center and remove their IAM users.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>global</td><td>user alice</td><td>console password without MFA</td></tr>
+</table>
+<details><summary>Evidence (3 file(s))</summary><ul><li><a href="raw/0021_iam_global_list_users.json"><code>raw/0021_iam_global_list_users.json</code></a></li><li><a href="raw/0022_iam_global_get_login_profile.json"><code>raw/0022_iam_global_get_login_profile.json</code></a></li><li><a href="raw/0023_iam_global_list_mfa_devices.json"><code>raw/0023_iam_global_list_mfa_devices.json</code></a></li></ul></details>
+<h3 id="UA-05">UA-05: IAM user access keys are rotated and in use <span class="s FAIL">FAIL</span></h3>
+<p>Active access keys are younger than 90 days and have been used in the last 90 days. Every active key is listed so long-lived keys can be reviewed.</p><p><b>How to fix a FAIL:</b> Rotate old keys, delete unused ones, and prefer roles or IAM Identity Center over long-lived keys.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>global</td><td>user alice key AKIA...OUK6</td><td>never used</td></tr>
+</table>
+<details><summary>Evidence (3 file(s))</summary><ul><li><a href="raw/0021_iam_global_list_users.json"><code>raw/0021_iam_global_list_users.json</code></a></li><li><a href="raw/0024_iam_global_list_access_keys.json"><code>raw/0024_iam_global_list_access_keys.json</code></a></li><li><a href="raw/0025_iam_global_get_access_key_last_used.json"><code>raw/0025_iam_global_get_access_key_last_used.json</code></a></li></ul></details>
+<h3 id="UA-06">UA-06: People sign in through IAM Identity Center <span class="s PASS">PASS</span></h3>
+<p>Looks for an IAM Identity Center instance in the scanned regions and counts IAM users, since central sign-in with short-lived credentials is easier to control and review than IAM users.</p><p><b>How to fix a FAIL:</b> Set up IAM Identity Center with your identity provider and move people off IAM users.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s PASS">PASS</span></td><td>eu-west-1</td><td>arn:aws:sso:::instance/ssoins-hqymz5t6doksg6or</td><td>IAM Identity Center instance</td></tr>
+<tr><td><span class="s INFO">INFO</span></td><td>global</td><td>iam users</td><td>1 IAM user(s) in the account</td></tr>
+</table>
+<details><summary>Evidence (2 file(s))</summary><ul><li><a href="raw/0021_iam_global_list_users.json"><code>raw/0021_iam_global_list_users.json</code></a></li><li><a href="raw/0026_sso-admin_eu-west-1_list_instances.json"><code>raw/0026_sso-admin_eu-west-1_list_instances.json</code></a></li></ul></details>
+<h3 id="UA-07">UA-07: Password policy meets the minimum length <span class="s FAIL">FAIL</span></h3>
+<p>If any IAM user has a console password, the account password policy requires at least 12 characters.</p><p><b>How to fix a FAIL:</b> Set an account password policy with a minimum length of 12 or more.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>global</td><td>password policy</td><td>no policy set, 1 console user(s)</td></tr>
+</table>
+<details><summary>Evidence (3 file(s))</summary><ul><li><a href="raw/0021_iam_global_list_users.json"><code>raw/0021_iam_global_list_users.json</code></a></li><li><a href="raw/0022_iam_global_get_login_profile.json"><code>raw/0022_iam_global_get_login_profile.json</code></a></li><li><a href="raw/0027_iam_global_get_account_password_policy.json"><code>raw/0027_iam_global_get_account_password_policy.json</code></a></li></ul></details>
+<h3 id="UA-08">UA-08: No IAM user has admin rights attached directly <span class="s FAIL">FAIL</span></h3>
+<p>No IAM user has the AdministratorAccess managed policy attached to them directly.</p><p><b>How to fix a FAIL:</b> Give admin rights through a role or Identity Center permission set that people assume when needed.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>global</td><td>user alice</td><td>attached: AdministratorAccess</td></tr>
+</table>
+<details><summary>Evidence (2 file(s))</summary><ul><li><a href="raw/0021_iam_global_list_users.json"><code>raw/0021_iam_global_list_users.json</code></a></li><li><a href="raw/0028_iam_global_list_attached_user_policies.json"><code>raw/0028_iam_global_list_attached_user_policies.json</code></a></li></ul></details>
+<h3 id="MP-01">MP-01: GuardDuty is on in every region <span class="s FAIL">FAIL</span></h3>
+<p>A GuardDuty detector exists and is enabled in each scanned region.</p><p><b>How to fix a FAIL:</b> Turn on GuardDuty in every region you use (and ideally all regions, through AWS Organizations).</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>GuardDuty</td><td>no detector</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0029_guardduty_eu-west-1_list_detectors.json"><code>raw/0029_guardduty_eu-west-1_list_detectors.json</code></a></li></ul></details>
+<h3 id="MP-02">MP-02: Malware scanning covers running workloads <span class="s FAIL">FAIL</span></h3>
+<p>In regions with running EC2 instances, GuardDuty Malware Protection for EC2 (EBS_MALWARE_PROTECTION) or Runtime Monitoring is enabled.</p><p><b>How to fix a FAIL:</b> Enable Malware Protection for EC2 or Runtime Monitoring in GuardDuty for each region with workloads.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>GuardDuty features</td><td>1 running instance(s), but no malware scanning feature is enabled</td></tr>
+</table>
+<details><summary>Evidence (2 file(s))</summary><ul><li><a href="raw/0014_ec2_eu-west-1_describe_instances.json"><code>raw/0014_ec2_eu-west-1_describe_instances.json</code></a></li><li><a href="raw/0029_guardduty_eu-west-1_list_detectors.json"><code>raw/0029_guardduty_eu-west-1_list_detectors.json</code></a></li></ul></details>
+<h3 id="MP-03">MP-03: Inspector scans EC2 instances and container images <span class="s FAIL">FAIL</span></h3>
+<p>Amazon Inspector scanning is enabled for EC2 and ECR in each scanned region, so known-vulnerable software is found. Lambda scanning is reported as information.</p><p><b>How to fix a FAIL:</b> Activate Amazon Inspector for EC2 and ECR (and Lambda if you use it).</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>Inspector</td><td>not activated for this account</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0030_inspector2_eu-west-1_batch_get_account_status.json"><code>raw/0030_inspector2_eu-west-1_batch_get_account_status.json</code></a></li></ul></details>
+<h3 id="LG-01">LG-01: CloudTrail records all regions <span class="s FAIL">FAIL</span></h3>
+<p>At least one multi-region CloudTrail trail exists and is logging, so API activity in every region is kept.</p><p><b>How to fix a FAIL:</b> Create a multi-region trail (or an organization trail) that writes to a protected S3 bucket.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>global</td><td>CloudTrail</td><td>no multi-region trail is logging</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0031_cloudtrail_eu-west-1_describe_trails.json"><code>raw/0031_cloudtrail_eu-west-1_describe_trails.json</code></a></li></ul></details>
+<h3 id="LG-02">LG-02: CloudTrail log files are validated and encrypted <span class="s FAIL">FAIL</span></h3>
+<p>Each trail has log file validation on (so tampering can be detected) and is reported with its encryption setting.</p><p><b>How to fix a FAIL:</b> Turn on log file validation for the trail. Use SSE-KMS for the log files if you need key control.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>global</td><td>CloudTrail</td><td>no trails</td></tr>
+</table>
+<h3 id="LG-03">LG-03: VPC flow logs are on <span class="s FAIL">FAIL</span></h3>
+<p>Every VPC has at least one active flow log, so blocked and allowed traffic can be investigated later.</p><p><b>How to fix a FAIL:</b> Create a flow log for the VPC to CloudWatch Logs or S3 (REJECT only is a cheap start).</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>vpc-1ceb1b3052ff8c8a1 (default)</td><td>no active flow log</td></tr>
+</table>
+<details><summary>Evidence (2 file(s))</summary><ul><li><a href="raw/0032_ec2_eu-west-1_describe_vpcs.json"><code>raw/0032_ec2_eu-west-1_describe_vpcs.json</code></a></li><li><a href="raw/0033_ec2_eu-west-1_describe_flow_logs.json"><code>raw/0033_ec2_eu-west-1_describe_flow_logs.json</code></a></li></ul></details>
+<h3 id="LG-04">LG-04: Load balancer access logs are on <span class="s INFO">INFO</span></h3>
+<p>Application and Network Load Balancers write access logs to S3.</p><p><b>How to fix a FAIL:</b> Turn on access logs in the load balancer attributes and point them at a log bucket.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s INFO">INFO</span></td><td>eu-west-1</td><td>elbv2</td><td>no application or network load balancers</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0034_elbv2_eu-west-1_describe_load_balancers.json"><code>raw/0034_elbv2_eu-west-1_describe_load_balancers.json</code></a></li></ul></details>
+<h3 id="LG-05">LG-05: AWS Config is recording <span class="s FAIL">FAIL</span></h3>
+<p>An AWS Config recorder is running in each scanned region, keeping a history of resource changes.</p><p><b>How to fix a FAIL:</b> Set up AWS Config in the region, recording all supported resource types.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>AWS Config</td><td>no configuration recorder</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0035_config_eu-west-1_describe_configuration_recorders.json"><code>raw/0035_config_eu-west-1_describe_configuration_recorders.json</code></a></li></ul></details>
+<h3 id="BK-01">BK-01: AWS Backup plans exist where there is data <span class="s FAIL">FAIL</span></h3>
+<p>Each region with RDS databases or EBS volumes has at least one AWS Backup plan.</p><p><b>How to fix a FAIL:</b> Create a backup plan with a schedule and retention that match your recovery needs, and assign resources to it by tag.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>AWS Backup</td><td>no backup plans, but the region has RDS or EBS data</td></tr>
+</table>
+<details><summary>Evidence (2 file(s))</summary><ul><li><a href="raw/0013_rds_eu-west-1_describe_db_instances.json"><code>raw/0013_rds_eu-west-1_describe_db_instances.json</code></a></li><li><a href="raw/0036_backup_eu-west-1_list_backup_plans.json"><code>raw/0036_backup_eu-west-1_list_backup_plans.json</code></a></li></ul></details>
+<h3 id="BK-02">BK-02: Databases and instances have an AWS Backup recovery point <span class="s ERROR">ERROR</span></h3>
+<p>Each RDS instance or cluster and each running EC2 instance appears in AWS Backup&#x27;s protected resources (it has at least one recovery point). Native RDS automated backups are covered by BK-03.</p><p><b>How to fix a FAIL:</b> Assign the resource to a backup plan and check the first backup job finishes.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s ERROR">ERROR</span></td><td>eu-west-1</td><td>backup:list_protected_resources</td><td>404: Not yet implemented</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0037_backup_eu-west-1_list_protected_resources.json"><code>raw/0037_backup_eu-west-1_list_protected_resources.json</code></a></li></ul></details>
+<h3 id="BK-03">BK-03: RDS automated backups are kept at least 7 days <span class="s FAIL">FAIL</span></h3>
+<p>RDS instances and Aurora clusters keep automated backups for 7 days or more. Deletion protection is shown too.</p><p><b>How to fix a FAIL:</b> Raise BackupRetentionPeriod and turn on deletion protection for production databases.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s FAIL">FAIL</span></td><td>eu-west-1</td><td>instance demo-db</td><td>retention 0 day(s), deletion protection off</td></tr>
+</table>
+<details><summary>Evidence (2 file(s))</summary><ul><li><a href="raw/0012_rds_eu-west-1_describe_db_clusters.json"><code>raw/0012_rds_eu-west-1_describe_db_clusters.json</code></a></li><li><a href="raw/0013_rds_eu-west-1_describe_db_instances.json"><code>raw/0013_rds_eu-west-1_describe_db_instances.json</code></a></li></ul></details>
+<h3 id="BK-04">BK-04: S3 versioning is reviewed <span class="s INFO">INFO</span></h3>
+<p>Shows the versioning state of every bucket. Versioning lets deleted or overwritten objects be recovered. Buckets without it are INFO, since some (temporary or log buckets) don&#x27;t need it.</p><p><b>How to fix a FAIL:</b> Turn on versioning, with a lifecycle rule to expire old versions, for buckets that hold data you can&#x27;t recreate.</p>
+<table><tr><th>Status</th><th>Region</th><th>Resource</th><th>Detail</th></tr>
+<tr><td><span class="s INFO">INFO</span></td><td>eu-west-1</td><td>aec-demo-data</td><td>versioning never enabled</td></tr>
+</table>
+<details><summary>Evidence (1 file(s))</summary><ul><li><a href="raw/0038_s3_eu-west-1_get_bucket_versioning.json"><code>raw/0038_s3_eu-west-1_get_bucket_versioning.json</code></a></li></ul></details>
+</body></html>

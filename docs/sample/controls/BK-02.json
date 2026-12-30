@@ -1,0 +1,27 @@
+{
+  "id": "BK-02",
+  "title": "Databases and instances have an AWS Backup recovery point",
+  "area": "Backup and recovery",
+  "status": "ERROR",
+  "description": "Each RDS instance or cluster and each running EC2 instance appears in AWS Backup's protected resources (it has at least one recovery point). Native RDS automated backups are covered by BK-03.",
+  "remediation": "Assign the resource to a backup plan and check the first backup job finishes.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INFO": 0,
+    "ERROR": 1
+  },
+  "items": [
+    {
+      "status": "ERROR",
+      "resource": "backup:list_protected_resources",
+      "region": "eu-west-1",
+      "detail": "404: Not yet implemented"
+    }
+  ],
+  "evidence": [
+    "raw/0037_backup_eu-west-1_list_protected_resources.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.003
+}

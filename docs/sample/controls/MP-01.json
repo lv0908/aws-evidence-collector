@@ -1,0 +1,27 @@
+{
+  "id": "MP-01",
+  "title": "GuardDuty is on in every region",
+  "area": "Malware protection",
+  "status": "FAIL",
+  "description": "A GuardDuty detector exists and is enabled in each scanned region.",
+  "remediation": "Turn on GuardDuty in every region you use (and ideally all regions, through AWS Organizations).",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "GuardDuty",
+      "region": "eu-west-1",
+      "detail": "no detector"
+    }
+  ],
+  "evidence": [
+    "raw/0029_guardduty_eu-west-1_list_detectors.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.07
+}

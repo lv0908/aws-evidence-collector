@@ -1,0 +1,18 @@
+{
+  "call": 12,
+  "service": "rds",
+  "region": "eu-west-1",
+  "operation": "describe_db_clusters",
+  "parameters": {},
+  "cli_equivalent": "aws rds describe-db-clusters --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 16,
+  "status": "ok",
+  "used_by_controls": [
+    "SC-06",
+    "BK-03"
+  ],
+  "response": {
+    "DBClusters": []
+  }
+}

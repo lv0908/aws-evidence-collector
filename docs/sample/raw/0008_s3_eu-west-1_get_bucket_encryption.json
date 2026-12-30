@@ -1,0 +1,20 @@
+{
+  "call": 8,
+  "service": "s3",
+  "region": "eu-west-1",
+  "operation": "get_bucket_encryption",
+  "parameters": {
+    "Bucket": "aec-demo-data"
+  },
+  "cli_equivalent": "aws s3api get-bucket-encryption --bucket aec-demo-data --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 2,
+  "status": "error",
+  "used_by_controls": [
+    "SC-03"
+  ],
+  "error": {
+    "code": "ServerSideEncryptionConfigurationNotFoundError",
+    "message": "The server side encryption configuration was not found"
+  }
+}

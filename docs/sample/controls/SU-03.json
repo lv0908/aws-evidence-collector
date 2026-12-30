@@ -1,0 +1,27 @@
+{
+  "id": "SU-03",
+  "title": "No critical or high vulnerabilities open longer than 14 days",
+  "area": "Security update management",
+  "status": "ERROR",
+  "description": "Uses Amazon Inspector to count active critical and high findings, and lists resources with such findings first seen more than 14 days ago.",
+  "remediation": "Patch or rebuild affected instances and images within 14 days of a fix being released.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INFO": 0,
+    "ERROR": 1
+  },
+  "items": [
+    {
+      "status": "ERROR",
+      "resource": "inspector2:list_finding_aggregations",
+      "region": "eu-west-1",
+      "detail": "404: Not yet implemented"
+    }
+  ],
+  "evidence": [
+    "raw/0017_inspector2_eu-west-1_list_finding_aggregations.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.028
+}

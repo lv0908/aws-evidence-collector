@@ -1,0 +1,135 @@
+{
+  "call": 14,
+  "service": "ec2",
+  "region": "eu-west-1",
+  "operation": "describe_instances",
+  "parameters": {},
+  "cli_equivalent": "aws ec2 describe-instances --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 5,
+  "status": "ok",
+  "used_by_controls": [
+    "SC-08",
+    "SU-01",
+    "MP-02"
+  ],
+  "response": {
+    "Reservations": [
+      {
+        "ReservationId": "r-a025e58c0aa5dbb18",
+        "OwnerId": "123456789012",
+        "Groups": [],
+        "Instances": [
+          {
+            "Architecture": "x86_64",
+            "BlockDeviceMappings": [
+              {
+                "DeviceName": "/dev/sda1",
+                "Ebs": {
+                  "AttachTime": "2026-12-30T18:19:13+00:00",
+                  "DeleteOnTermination": true,
+                  "Status": "attached",
+                  "VolumeId": "vol-5b587dfdf1d6355ae"
+                }
+              }
+            ],
+            "ClientToken": "e6390c43-c6a1-4ff7-8211-15b978724a30",
+            "EbsOptimized": false,
+            "Hypervisor": "xen",
+            "NetworkInterfaces": [
+              {
+                "Association": {
+                  "IpOwnerId": "123456789012",
+                  "PublicDnsName": "ip-54-214-50-34.ec2.internal",
+                  "PublicIp": "54.214.50.34"
+                },
+                "Attachment": {
+                  "AttachTime": "2026-12-30T18:19:13+00:00",
+                  "AttachmentId": "eni-attach-1b6ae2c1078db556f",
+                  "DeleteOnTermination": false,
+                  "DeviceIndex": 0,
+                  "Status": "attached",
+                  "NetworkCardIndex": 0
+                },
+                "Description": "Primary network interface",
+                "Groups": [
+                  {
+                    "GroupId": "sg-ea82b9c05d8bb0385",
+                    "GroupName": "default"
+                  }
+                ],
+                "Ipv6Addresses": [],
+                "MacAddress": "02:00:00:03:48:0f",
+                "NetworkInterfaceId": "eni-fe575c3a0bfe349da",
+                "OwnerId": "123456789012",
+                "PrivateDnsName": "ip-10-1-211-40.ec2.internal",
+                "PrivateIpAddress": "10.1.211.40",
+                "PrivateIpAddresses": [
+                  {
+                    "Association": {
+                      "IpOwnerId": "123456789012",
+                      "PublicDnsName": "ip-54-214-50-34.ec2.internal",
+                      "PublicIp": "54.214.50.34"
+                    },
+                    "Primary": true,
+                    "PrivateIpAddress": "10.1.211.40"
+                  }
+                ],
+                "SourceDestCheck": true,
+                "Status": "in-use",
+                "SubnetId": "subnet-068cd5b5c978bef15",
+                "VpcId": "vpc-1ceb1b3052ff8c8a1",
+                "InterfaceType": "interface"
+              }
+            ],
+            "RootDeviceName": "/dev/sda1",
+            "RootDeviceType": "ebs",
+            "SecurityGroups": [],
+            "SourceDestCheck": true,
+            "SriovNetSupport": "simple",
+            "StateReason": {
+              "Code": "",
+              "Message": ""
+            },
+            "VirtualizationType": "hvm",
+            "HibernationOptions": {},
+            "MetadataOptions": {
+              "State": "applied",
+              "HttpTokens": "optional",
+              "HttpPutResponseHopLimit": 1,
+              "HttpEndpoint": "enabled",
+              "HttpProtocolIpv6": "disabled",
+              "InstanceMetadataTags": "disabled"
+            },
+            "InstanceId": "i-c3f784f999390d2a9",
+            "ImageId": "ami-03cf127a",
+            "State": {
+              "Code": 16,
+              "Name": "running"
+            },
+            "PrivateDnsName": "ip-10-1-211-40.eu-west-1.compute.internal",
+            "PublicDnsName": "ec2-54-214-50-34.eu-west-1.compute.amazonaws.com",
+            "StateTransitionReason": "",
+            "AmiLaunchIndex": 0,
+            "ProductCodes": [],
+            "InstanceType": "m1.small",
+            "LaunchTime": "2026-12-30T18:19:13+00:00",
+            "Placement": {
+              "GroupName": "",
+              "Tenancy": "default",
+              "AvailabilityZone": "eu-west-1a"
+            },
+            "Platform": "windows",
+            "Monitoring": {
+              "State": "disabled"
+            },
+            "SubnetId": "subnet-068cd5b5c978bef15",
+            "VpcId": "vpc-1ceb1b3052ff8c8a1",
+            "PrivateIpAddress": "10.1.211.40",
+            "PublicIpAddress": "54.214.50.34"
+          }
+        ]
+      }
+    ]
+  }
+}

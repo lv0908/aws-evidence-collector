@@ -1,0 +1,29 @@
+{
+  "id": "UA-07",
+  "title": "Password policy meets the minimum length",
+  "area": "User access control",
+  "status": "FAIL",
+  "description": "If any IAM user has a console password, the account password policy requires at least 12 characters.",
+  "remediation": "Set an account password policy with a minimum length of 12 or more.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "password policy",
+      "region": "global",
+      "detail": "no policy set, 1 console user(s)"
+    }
+  ],
+  "evidence": [
+    "raw/0021_iam_global_list_users.json",
+    "raw/0022_iam_global_get_login_profile.json",
+    "raw/0027_iam_global_get_account_password_policy.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.002
+}

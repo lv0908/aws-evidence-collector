@@ -1,0 +1,23 @@
+{
+  "call": 25,
+  "service": "iam",
+  "region": "global",
+  "operation": "get_access_key_last_used",
+  "parameters": {
+    "AccessKeyId": "AKIARZPUZDIKJBMBOUK6"
+  },
+  "cli_equivalent": "aws iam get-access-key-last-used --access-key-id AKIARZPUZDIKJBMBOUK6",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 1,
+  "status": "ok",
+  "used_by_controls": [
+    "UA-05"
+  ],
+  "response": {
+    "UserName": "alice",
+    "AccessKeyLastUsed": {
+      "ServiceName": "N/A",
+      "Region": "N/A"
+    }
+  }
+}

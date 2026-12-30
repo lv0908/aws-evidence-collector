@@ -1,0 +1,27 @@
+{
+  "id": "UA-03",
+  "title": "Root user is not used day to day",
+  "area": "User access control",
+  "status": "INFO",
+  "description": "Reads the IAM credential report for the last time the root password or root keys were used. Use in the last 90 days is reported for review.",
+  "remediation": "Use root only for the few tasks that need it, and record why. Use named roles for everything else.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INFO": 1,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "INFO",
+      "resource": "credential report",
+      "region": "global",
+      "detail": "no current credential report. Run 'aws iam generate-credential-report' and collect again (this tool doesn't generate it, because that is a write call)"
+    }
+  ],
+  "evidence": [
+    "raw/0020_iam_global_get_credential_report.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.013
+}

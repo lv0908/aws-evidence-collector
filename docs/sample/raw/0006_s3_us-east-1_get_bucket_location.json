@@ -1,0 +1,19 @@
+{
+  "call": 6,
+  "service": "s3",
+  "region": "us-east-1",
+  "operation": "get_bucket_location",
+  "parameters": {
+    "Bucket": "aec-demo-data"
+  },
+  "cli_equivalent": "aws s3api get-bucket-location --bucket aec-demo-data --region us-east-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 2,
+  "status": "ok",
+  "used_by_controls": [
+    "SC-02"
+  ],
+  "response": {
+    "LocationConstraint": "eu-west-1"
+  }
+}

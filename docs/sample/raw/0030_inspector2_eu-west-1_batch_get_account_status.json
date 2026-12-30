@@ -1,0 +1,22 @@
+{
+  "call": 30,
+  "service": "inspector2",
+  "region": "eu-west-1",
+  "operation": "batch_get_account_status",
+  "parameters": {
+    "accountIds": [
+      "123456789012"
+    ]
+  },
+  "cli_equivalent": "aws inspector2 batch-get-account-status --account-ids '[\"123456789012\"]' --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 29,
+  "status": "ok",
+  "used_by_controls": [
+    "MP-03"
+  ],
+  "response": {
+    "accounts": [],
+    "failedAccounts": []
+  }
+}

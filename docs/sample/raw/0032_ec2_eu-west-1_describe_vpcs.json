@@ -1,0 +1,38 @@
+{
+  "call": 32,
+  "service": "ec2",
+  "region": "eu-west-1",
+  "operation": "describe_vpcs",
+  "parameters": {},
+  "cli_equivalent": "aws ec2 describe-vpcs --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 3,
+  "status": "ok",
+  "used_by_controls": [
+    "LG-03"
+  ],
+  "response": {
+    "Vpcs": [
+      {
+        "OwnerId": "123456789012",
+        "InstanceTenancy": "default",
+        "Ipv6CidrBlockAssociationSet": [],
+        "CidrBlockAssociationSet": [
+          {
+            "AssociationId": "vpc-cidr-assoc-2769db2c0ca44a3ac",
+            "CidrBlock": "172.31.0.0/16",
+            "CidrBlockState": {
+              "State": "associated"
+            }
+          }
+        ],
+        "IsDefault": true,
+        "Tags": [],
+        "VpcId": "vpc-1ceb1b3052ff8c8a1",
+        "State": "available",
+        "CidrBlock": "172.31.0.0/16",
+        "DhcpOptionsId": "default"
+      }
+    ]
+  }
+}

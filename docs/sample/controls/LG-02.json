@@ -1,0 +1,25 @@
+{
+  "id": "LG-02",
+  "title": "CloudTrail log files are validated and encrypted",
+  "area": "Logging and monitoring",
+  "status": "FAIL",
+  "description": "Each trail has log file validation on (so tampering can be detected) and is reported with its encryption setting.",
+  "remediation": "Turn on log file validation for the trail. Use SSE-KMS for the log files if you need key control.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "CloudTrail",
+      "region": "global",
+      "detail": "no trails"
+    }
+  ],
+  "evidence": [],
+  "error": null,
+  "duration_seconds": 0.0
+}

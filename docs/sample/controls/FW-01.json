@@ -1,0 +1,33 @@
+{
+  "id": "FW-01",
+  "title": "No admin or database ports open to the internet",
+  "area": "Firewalls",
+  "status": "FAIL",
+  "description": "Security groups must not allow SSH, RDP, database or other management ports from 0.0.0.0/0 or ::/0.",
+  "remediation": "Remove the rule, or limit it to known IP ranges. Use SSM Session Manager or a VPN for admin access.",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "PASS",
+      "resource": "sg-ea82b9c05d8bb0385 (default)",
+      "region": "eu-west-1",
+      "detail": "no admin ports open to the internet"
+    },
+    {
+      "status": "FAIL",
+      "resource": "sg-b97dd5048a6821557 (admin)",
+      "region": "eu-west-1",
+      "detail": "RDP (3389) open to 0.0.0.0/0"
+    }
+  ],
+  "evidence": [
+    "raw/0003_ec2_eu-west-1_describe_security_groups.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.074
+}

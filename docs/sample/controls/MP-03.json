@@ -1,0 +1,27 @@
+{
+  "id": "MP-03",
+  "title": "Inspector scans EC2 instances and container images",
+  "area": "Malware protection",
+  "status": "FAIL",
+  "description": "Amazon Inspector scanning is enabled for EC2 and ECR in each scanned region, so known-vulnerable software is found. Lambda scanning is reported as information.",
+  "remediation": "Activate Amazon Inspector for EC2 and ECR (and Lambda if you use it).",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "Inspector",
+      "region": "eu-west-1",
+      "detail": "not activated for this account"
+    }
+  ],
+  "evidence": [
+    "raw/0030_inspector2_eu-west-1_batch_get_account_status.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.03
+}

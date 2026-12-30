@@ -1,0 +1,40 @@
+{
+  "id": "SC-05",
+  "title": "EBS volumes are encrypted",
+  "area": "Secure configuration",
+  "status": "FAIL",
+  "description": "EBS encryption by default is on in each region, and no existing volume is unencrypted.",
+  "remediation": "Turn on EBS encryption by default (EC2 > Settings). Existing volumes must be copied through an encrypted snapshot.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 3,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "EBS encryption by default",
+      "region": "eu-west-1",
+      "detail": "off"
+    },
+    {
+      "status": "FAIL",
+      "resource": "vol-ddf108e94af0c5cc5",
+      "region": "eu-west-1",
+      "detail": "unencrypted 8 GiB volume, not attached"
+    },
+    {
+      "status": "FAIL",
+      "resource": "vol-5b587dfdf1d6355ae",
+      "region": "eu-west-1",
+      "detail": "unencrypted 8 GiB volume, attached to i-c3f784f999390d2a9"
+    }
+  ],
+  "evidence": [
+    "raw/0010_ec2_eu-west-1_get_ebs_encryption_by_default.json",
+    "raw/0011_ec2_eu-west-1_describe_volumes.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.006
+}

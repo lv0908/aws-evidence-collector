@@ -1,0 +1,28 @@
+{
+  "id": "SU-01",
+  "title": "EC2 instances are managed by Systems Manager",
+  "area": "Security update management",
+  "status": "ERROR",
+  "description": "Every running EC2 instance is registered with SSM and online, so it can be patched and its patch state reported.",
+  "remediation": "Install or start the SSM agent and attach an instance profile with AmazonSSMManagedInstanceCore.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INFO": 0,
+    "ERROR": 1
+  },
+  "items": [
+    {
+      "status": "ERROR",
+      "resource": "ssm:describe_instance_information",
+      "region": "eu-west-1",
+      "detail": "NotImplementedError: The describe_instance_information action has not been implemented"
+    }
+  ],
+  "evidence": [
+    "raw/0014_ec2_eu-west-1_describe_instances.json",
+    "raw/0015_ssm_eu-west-1_describe_instance_information.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.043
+}

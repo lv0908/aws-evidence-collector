@@ -1,0 +1,19 @@
+{
+  "call": 23,
+  "service": "iam",
+  "region": "global",
+  "operation": "list_mfa_devices",
+  "parameters": {
+    "UserName": "alice"
+  },
+  "cli_equivalent": "aws iam list-mfa-devices --user-name alice",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 1,
+  "status": "ok",
+  "used_by_controls": [
+    "UA-04"
+  ],
+  "response": {
+    "MFADevices": []
+  }
+}

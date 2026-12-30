@@ -1,0 +1,29 @@
+{
+  "call": 21,
+  "service": "iam",
+  "region": "global",
+  "operation": "list_users",
+  "parameters": {},
+  "cli_equivalent": "aws iam list-users",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 2,
+  "status": "ok",
+  "used_by_controls": [
+    "UA-04",
+    "UA-05",
+    "UA-06",
+    "UA-07",
+    "UA-08"
+  ],
+  "response": {
+    "Users": [
+      {
+        "Path": "/",
+        "UserName": "alice",
+        "UserId": "pgalxdbq5wrjjxvye10h",
+        "Arn": "arn:aws:iam::123456789012:user/alice",
+        "CreateDate": "2026-12-30T18:19:13.382325+00:00"
+      }
+    ]
+  }
+}

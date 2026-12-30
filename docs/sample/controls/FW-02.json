@@ -1,0 +1,27 @@
+{
+  "id": "FW-02",
+  "title": "Default security groups block all traffic",
+  "area": "Firewalls",
+  "status": "FAIL",
+  "description": "The default security group of each VPC should have no inbound or outbound rules, so nothing ends up in it by accident.",
+  "remediation": "Remove all rules from the default security group and use named groups instead.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "sg-ea82b9c05d8bb0385 (default, vpc-1ceb1b3052ff8c8a1)",
+      "region": "eu-west-1",
+      "detail": "0 inbound and 1 outbound rule(s)"
+    }
+  ],
+  "evidence": [
+    "raw/0003_ec2_eu-west-1_describe_security_groups.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.0
+}

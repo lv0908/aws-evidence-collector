@@ -1,0 +1,27 @@
+{
+  "id": "FW-03",
+  "title": "Other ports open to the internet are reviewed",
+  "area": "Firewalls",
+  "status": "PASS",
+  "description": "Lists every other port open to 0.0.0.0/0 or ::/0. Ports 80 and 443 are reported as INFO, since they are normal for a public load balancer.",
+  "remediation": "Close ports that don't need to be public, or put the service behind a load balancer.",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "PASS",
+      "resource": "security groups",
+      "region": "eu-west-1",
+      "detail": "no other ports open to the internet"
+    }
+  ],
+  "evidence": [
+    "raw/0003_ec2_eu-west-1_describe_security_groups.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.0
+}

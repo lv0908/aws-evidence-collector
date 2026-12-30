@@ -1,0 +1,27 @@
+{
+  "id": "SU-05",
+  "title": "Lambda functions use supported runtimes",
+  "area": "Security update management",
+  "status": "FAIL",
+  "description": "No Lambda function uses a runtime that AWS has deprecated and no longer patches.",
+  "remediation": "Move the function to a supported runtime version and redeploy.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "legacy",
+      "region": "eu-west-1",
+      "detail": "deprecated runtime python3.8"
+    }
+  ],
+  "evidence": [
+    "raw/0018_lambda_eu-west-1_list_functions.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.01
+}

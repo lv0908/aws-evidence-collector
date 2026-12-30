@@ -1,0 +1,28 @@
+{
+  "id": "BK-03",
+  "title": "RDS automated backups are kept at least 7 days",
+  "area": "Backup and recovery",
+  "status": "FAIL",
+  "description": "RDS instances and Aurora clusters keep automated backups for 7 days or more. Deletion protection is shown too.",
+  "remediation": "Raise BackupRetentionPeriod and turn on deletion protection for production databases.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "instance demo-db",
+      "region": "eu-west-1",
+      "detail": "retention 0 day(s), deletion protection off"
+    }
+  ],
+  "evidence": [
+    "raw/0012_rds_eu-west-1_describe_db_clusters.json",
+    "raw/0013_rds_eu-west-1_describe_db_instances.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.0
+}

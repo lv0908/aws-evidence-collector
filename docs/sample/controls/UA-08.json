@@ -1,0 +1,28 @@
+{
+  "id": "UA-08",
+  "title": "No IAM user has admin rights attached directly",
+  "area": "User access control",
+  "status": "FAIL",
+  "description": "No IAM user has the AdministratorAccess managed policy attached to them directly.",
+  "remediation": "Give admin rights through a role or Identity Center permission set that people assume when needed.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "user alice",
+      "region": "global",
+      "detail": "attached: AdministratorAccess"
+    }
+  ],
+  "evidence": [
+    "raw/0021_iam_global_list_users.json",
+    "raw/0028_iam_global_list_attached_user_policies.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.002
+}

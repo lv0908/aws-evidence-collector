@@ -1,0 +1,27 @@
+{
+  "id": "UA-02",
+  "title": "Root user has no access keys",
+  "area": "User access control",
+  "status": "PASS",
+  "description": "The root user has no access keys. Root keys can't be limited by IAM policy.",
+  "remediation": "Delete the root access keys and use roles or IAM Identity Center for programmatic access.",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "PASS",
+      "resource": "root user",
+      "region": "global",
+      "detail": "no root access keys"
+    }
+  ],
+  "evidence": [
+    "raw/0019_iam_global_get_account_summary.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.0
+}

@@ -1,0 +1,1034 @@
+{
+  "meta": {
+    "account_id": "123456789012",
+    "account_alias": "",
+    "caller_arn": "arn:aws:sts::123456789012:user/moto",
+    "regions": [
+      "eu-west-1"
+    ],
+    "started_at": "2026-12-30T09:00:00Z",
+    "finished_at": "2026-12-30T09:00:00Z",
+    "profile": null,
+    "tool_version": "0.1.0",
+    "calls": 38
+  },
+  "totals": {
+    "PASS": 4,
+    "FAIL": 25,
+    "INFO": 3,
+    "ERROR": 4
+  },
+  "controls": [
+    {
+      "id": "FW-01",
+      "title": "No admin or database ports open to the internet",
+      "area": "Firewalls",
+      "status": "FAIL",
+      "description": "Security groups must not allow SSH, RDP, database or other management ports from 0.0.0.0/0 or ::/0.",
+      "remediation": "Remove the rule, or limit it to known IP ranges. Use SSM Session Manager or a VPN for admin access.",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "PASS",
+          "resource": "sg-ea82b9c05d8bb0385 (default)",
+          "region": "eu-west-1",
+          "detail": "no admin ports open to the internet"
+        },
+        {
+          "status": "FAIL",
+          "resource": "sg-b97dd5048a6821557 (admin)",
+          "region": "eu-west-1",
+          "detail": "RDP (3389) open to 0.0.0.0/0"
+        }
+      ],
+      "evidence": [
+        "raw/0003_ec2_eu-west-1_describe_security_groups.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.074
+    },
+    {
+      "id": "FW-02",
+      "title": "Default security groups block all traffic",
+      "area": "Firewalls",
+      "status": "FAIL",
+      "description": "The default security group of each VPC should have no inbound or outbound rules, so nothing ends up in it by accident.",
+      "remediation": "Remove all rules from the default security group and use named groups instead.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "sg-ea82b9c05d8bb0385 (default, vpc-1ceb1b3052ff8c8a1)",
+          "region": "eu-west-1",
+          "detail": "0 inbound and 1 outbound rule(s)"
+        }
+      ],
+      "evidence": [
+        "raw/0003_ec2_eu-west-1_describe_security_groups.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "FW-03",
+      "title": "Other ports open to the internet are reviewed",
+      "area": "Firewalls",
+      "status": "PASS",
+      "description": "Lists every other port open to 0.0.0.0/0 or ::/0. Ports 80 and 443 are reported as INFO, since they are normal for a public load balancer.",
+      "remediation": "Close ports that don't need to be public, or put the service behind a load balancer.",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "PASS",
+          "resource": "security groups",
+          "region": "eu-west-1",
+          "detail": "no other ports open to the internet"
+        }
+      ],
+      "evidence": [
+        "raw/0003_ec2_eu-west-1_describe_security_groups.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "SC-01",
+      "title": "S3 Block Public Access is on for the account",
+      "area": "Secure configuration",
+      "status": "FAIL",
+      "description": "All four account-level S3 Block Public Access settings should be on, so no bucket can be made public by mistake.",
+      "remediation": "Turn on all four settings under S3 > Block Public Access settings for this account.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "account 123456789012",
+          "region": "global",
+          "detail": "account-level Block Public Access is not set"
+        }
+      ],
+      "evidence": [
+        "raw/0004_s3control_global_get_public_access_block.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.059
+    },
+    {
+      "id": "SC-02",
+      "title": "S3 buckets block public access",
+      "area": "Secure configuration",
+      "status": "FAIL",
+      "description": "Each bucket is protected by Block Public Access, either its own settings or the account-level ones.",
+      "remediation": "Turn on Block Public Access on the bucket, or on the whole account (SC-01).",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "aec-demo-data",
+          "region": "eu-west-1",
+          "detail": "no Block Public Access settings on the bucket or account"
+        }
+      ],
+      "evidence": [
+        "raw/0005_s3_us-east-1_list_buckets.json",
+        "raw/0006_s3_us-east-1_get_bucket_location.json",
+        "raw/0007_s3_eu-west-1_get_public_access_block.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.045
+    },
+    {
+      "id": "SC-03",
+      "title": "S3 buckets have default encryption",
+      "area": "Secure configuration",
+      "status": "FAIL",
+      "description": "Each bucket encrypts new objects by default (SSE-S3 or SSE-KMS). AWS has applied SSE-S3 to new buckets since January 2023, so a FAIL usually means an old bucket.",
+      "remediation": "Set default encryption on the bucket, with SSE-KMS where you need key control.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "aec-demo-data",
+          "region": "eu-west-1",
+          "detail": "no default encryption"
+        }
+      ],
+      "evidence": [
+        "raw/0008_s3_eu-west-1_get_bucket_encryption.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.002
+    },
+    {
+      "id": "SC-04",
+      "title": "S3 buckets refuse unencrypted (HTTP) requests",
+      "area": "Secure configuration",
+      "status": "FAIL",
+      "description": "The bucket policy has a Deny statement for aws:SecureTransport = false, so data can only be read or written over TLS.",
+      "remediation": "Add a Deny statement with the condition Bool aws:SecureTransport false to the bucket policy.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "aec-demo-data",
+          "region": "eu-west-1",
+          "detail": "no bucket policy, so HTTP requests are not refused"
+        }
+      ],
+      "evidence": [
+        "raw/0009_s3_eu-west-1_get_bucket_policy.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.002
+    },
+    {
+      "id": "SC-05",
+      "title": "EBS volumes are encrypted",
+      "area": "Secure configuration",
+      "status": "FAIL",
+      "description": "EBS encryption by default is on in each region, and no existing volume is unencrypted.",
+      "remediation": "Turn on EBS encryption by default (EC2 > Settings). Existing volumes must be copied through an encrypted snapshot.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 3,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "EBS encryption by default",
+          "region": "eu-west-1",
+          "detail": "off"
+        },
+        {
+          "status": "FAIL",
+          "resource": "vol-ddf108e94af0c5cc5",
+          "region": "eu-west-1",
+          "detail": "unencrypted 8 GiB volume, not attached"
+        },
+        {
+          "status": "FAIL",
+          "resource": "vol-5b587dfdf1d6355ae",
+          "region": "eu-west-1",
+          "detail": "unencrypted 8 GiB volume, attached to i-c3f784f999390d2a9"
+        }
+      ],
+      "evidence": [
+        "raw/0010_ec2_eu-west-1_get_ebs_encryption_by_default.json",
+        "raw/0011_ec2_eu-west-1_describe_volumes.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.006
+    },
+    {
+      "id": "SC-06",
+      "title": "RDS storage is encrypted",
+      "area": "Secure configuration",
+      "status": "FAIL",
+      "description": "Every RDS instance and Aurora cluster has StorageEncrypted set.",
+      "remediation": "Encryption can't be turned on in place. Restore an encrypted copy from a snapshot and switch over.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "instance demo-db",
+          "region": "eu-west-1",
+          "detail": "not encrypted"
+        }
+      ],
+      "evidence": [
+        "raw/0012_rds_eu-west-1_describe_db_clusters.json",
+        "raw/0013_rds_eu-west-1_describe_db_instances.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.029
+    },
+    {
+      "id": "SC-07",
+      "title": "RDS instances are not publicly accessible",
+      "area": "Secure configuration",
+      "status": "FAIL",
+      "description": "No RDS instance has PubliclyAccessible set, so databases have no public endpoint.",
+      "remediation": "Modify the instance to turn off public access and connect through the VPC.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "instance demo-db",
+          "region": "eu-west-1",
+          "detail": "PubliclyAccessible is true"
+        }
+      ],
+      "evidence": [
+        "raw/0013_rds_eu-west-1_describe_db_instances.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "SC-08",
+      "title": "EC2 instances require IMDSv2",
+      "area": "Secure configuration",
+      "status": "FAIL",
+      "description": "Running instances set HttpTokens = required, which blocks the SSRF-style credential theft that IMDSv1 allows.",
+      "remediation": "Set the instance metadata option HttpTokens to required (and in launch templates).",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "i-c3f784f999390d2a9",
+          "region": "eu-west-1",
+          "detail": "HttpTokens is optional (IMDSv1 allowed)"
+        }
+      ],
+      "evidence": [
+        "raw/0014_ec2_eu-west-1_describe_instances.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.005
+    },
+    {
+      "id": "SU-01",
+      "title": "EC2 instances are managed by Systems Manager",
+      "area": "Security update management",
+      "status": "ERROR",
+      "description": "Every running EC2 instance is registered with SSM and online, so it can be patched and its patch state reported.",
+      "remediation": "Install or start the SSM agent and attach an instance profile with AmazonSSMManagedInstanceCore.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INFO": 0,
+        "ERROR": 1
+      },
+      "items": [
+        {
+          "status": "ERROR",
+          "resource": "ssm:describe_instance_information",
+          "region": "eu-west-1",
+          "detail": "NotImplementedError: The describe_instance_information action has not been implemented"
+        }
+      ],
+      "evidence": [
+        "raw/0014_ec2_eu-west-1_describe_instances.json",
+        "raw/0015_ssm_eu-west-1_describe_instance_information.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.043
+    },
+    {
+      "id": "SU-02",
+      "title": "Managed instances are patch compliant",
+      "area": "Security update management",
+      "status": "ERROR",
+      "description": "SSM Patch Manager reports every scanned instance as COMPLIANT.",
+      "remediation": "Run a patch baseline Install operation (for example through a maintenance window) and fix instances that stay non-compliant.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INFO": 0,
+        "ERROR": 1
+      },
+      "items": [
+        {
+          "status": "ERROR",
+          "resource": "ssm:list_resource_compliance_summaries",
+          "region": "eu-west-1",
+          "detail": "NotImplementedError: The list_resource_compliance_summaries action has not been implemented"
+        }
+      ],
+      "evidence": [
+        "raw/0016_ssm_eu-west-1_list_resource_compliance_summaries.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.002
+    },
+    {
+      "id": "SU-03",
+      "title": "No critical or high vulnerabilities open longer than 14 days",
+      "area": "Security update management",
+      "status": "ERROR",
+      "description": "Uses Amazon Inspector to count active critical and high findings, and lists resources with such findings first seen more than 14 days ago.",
+      "remediation": "Patch or rebuild affected instances and images within 14 days of a fix being released.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INFO": 0,
+        "ERROR": 1
+      },
+      "items": [
+        {
+          "status": "ERROR",
+          "resource": "inspector2:list_finding_aggregations",
+          "region": "eu-west-1",
+          "detail": "404: Not yet implemented"
+        }
+      ],
+      "evidence": [
+        "raw/0017_inspector2_eu-west-1_list_finding_aggregations.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.028
+    },
+    {
+      "id": "SU-04",
+      "title": "RDS minor version upgrades are automatic",
+      "area": "Security update management",
+      "status": "PASS",
+      "description": "RDS instances have AutoMinorVersionUpgrade turned on, so engine security fixes are applied in the maintenance window.",
+      "remediation": "Turn on auto minor version upgrade, or document how engine patches are applied instead.",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "PASS",
+          "resource": "instance demo-db",
+          "region": "eu-west-1",
+          "detail": "postgres 9.3.3, auto minor upgrade on"
+        }
+      ],
+      "evidence": [
+        "raw/0013_rds_eu-west-1_describe_db_instances.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "SU-05",
+      "title": "Lambda functions use supported runtimes",
+      "area": "Security update management",
+      "status": "FAIL",
+      "description": "No Lambda function uses a runtime that AWS has deprecated and no longer patches.",
+      "remediation": "Move the function to a supported runtime version and redeploy.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "legacy",
+          "region": "eu-west-1",
+          "detail": "deprecated runtime python3.8"
+        }
+      ],
+      "evidence": [
+        "raw/0018_lambda_eu-west-1_list_functions.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.01
+    },
+    {
+      "id": "UA-01",
+      "title": "Root user has MFA",
+      "area": "User access control",
+      "status": "FAIL",
+      "description": "The account root user has multi-factor authentication turned on.",
+      "remediation": "Sign in as root and add an MFA device (a hardware key or authenticator app).",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "root user",
+          "region": "global",
+          "detail": "MFA is off"
+        }
+      ],
+      "evidence": [
+        "raw/0019_iam_global_get_account_summary.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.003
+    },
+    {
+      "id": "UA-02",
+      "title": "Root user has no access keys",
+      "area": "User access control",
+      "status": "PASS",
+      "description": "The root user has no access keys. Root keys can't be limited by IAM policy.",
+      "remediation": "Delete the root access keys and use roles or IAM Identity Center for programmatic access.",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "PASS",
+          "resource": "root user",
+          "region": "global",
+          "detail": "no root access keys"
+        }
+      ],
+      "evidence": [
+        "raw/0019_iam_global_get_account_summary.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "UA-03",
+      "title": "Root user is not used day to day",
+      "area": "User access control",
+      "status": "INFO",
+      "description": "Reads the IAM credential report for the last time the root password or root keys were used. Use in the last 90 days is reported for review.",
+      "remediation": "Use root only for the few tasks that need it, and record why. Use named roles for everything else.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INFO": 1,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "INFO",
+          "resource": "credential report",
+          "region": "global",
+          "detail": "no current credential report. Run 'aws iam generate-credential-report' and collect again (this tool doesn't generate it, because that is a write call)"
+        }
+      ],
+      "evidence": [
+        "raw/0020_iam_global_get_credential_report.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.013
+    },
+    {
+      "id": "UA-04",
+      "title": "IAM users with a console password have MFA",
+      "area": "User access control",
+      "status": "FAIL",
+      "description": "Every IAM user who can sign in to the console has an MFA device.",
+      "remediation": "Add MFA for each user, or move people to IAM Identity Center and remove their IAM users.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "user alice",
+          "region": "global",
+          "detail": "console password without MFA"
+        }
+      ],
+      "evidence": [
+        "raw/0021_iam_global_list_users.json",
+        "raw/0022_iam_global_get_login_profile.json",
+        "raw/0023_iam_global_list_mfa_devices.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.006
+    },
+    {
+      "id": "UA-05",
+      "title": "IAM user access keys are rotated and in use",
+      "area": "User access control",
+      "status": "FAIL",
+      "description": "Active access keys are younger than 90 days and have been used in the last 90 days. Every active key is listed so long-lived keys can be reviewed.",
+      "remediation": "Rotate old keys, delete unused ones, and prefer roles or IAM Identity Center over long-lived keys.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "user alice key AKIA...OUK6",
+          "region": "global",
+          "detail": "never used"
+        }
+      ],
+      "evidence": [
+        "raw/0021_iam_global_list_users.json",
+        "raw/0024_iam_global_list_access_keys.json",
+        "raw/0025_iam_global_get_access_key_last_used.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.003
+    },
+    {
+      "id": "UA-06",
+      "title": "People sign in through IAM Identity Center",
+      "area": "User access control",
+      "status": "PASS",
+      "description": "Looks for an IAM Identity Center instance in the scanned regions and counts IAM users, since central sign-in with short-lived credentials is easier to control and review than IAM users.",
+      "remediation": "Set up IAM Identity Center with your identity provider and move people off IAM users.",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "INFO": 1,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "PASS",
+          "resource": "arn:aws:sso:::instance/ssoins-hqymz5t6doksg6or",
+          "region": "eu-west-1",
+          "detail": "IAM Identity Center instance"
+        },
+        {
+          "status": "INFO",
+          "resource": "iam users",
+          "region": "global",
+          "detail": "1 IAM user(s) in the account"
+        }
+      ],
+      "evidence": [
+        "raw/0021_iam_global_list_users.json",
+        "raw/0026_sso-admin_eu-west-1_list_instances.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.022
+    },
+    {
+      "id": "UA-07",
+      "title": "Password policy meets the minimum length",
+      "area": "User access control",
+      "status": "FAIL",
+      "description": "If any IAM user has a console password, the account password policy requires at least 12 characters.",
+      "remediation": "Set an account password policy with a minimum length of 12 or more.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "password policy",
+          "region": "global",
+          "detail": "no policy set, 1 console user(s)"
+        }
+      ],
+      "evidence": [
+        "raw/0021_iam_global_list_users.json",
+        "raw/0022_iam_global_get_login_profile.json",
+        "raw/0027_iam_global_get_account_password_policy.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.002
+    },
+    {
+      "id": "UA-08",
+      "title": "No IAM user has admin rights attached directly",
+      "area": "User access control",
+      "status": "FAIL",
+      "description": "No IAM user has the AdministratorAccess managed policy attached to them directly.",
+      "remediation": "Give admin rights through a role or Identity Center permission set that people assume when needed.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "user alice",
+          "region": "global",
+          "detail": "attached: AdministratorAccess"
+        }
+      ],
+      "evidence": [
+        "raw/0021_iam_global_list_users.json",
+        "raw/0028_iam_global_list_attached_user_policies.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.002
+    },
+    {
+      "id": "MP-01",
+      "title": "GuardDuty is on in every region",
+      "area": "Malware protection",
+      "status": "FAIL",
+      "description": "A GuardDuty detector exists and is enabled in each scanned region.",
+      "remediation": "Turn on GuardDuty in every region you use (and ideally all regions, through AWS Organizations).",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "GuardDuty",
+          "region": "eu-west-1",
+          "detail": "no detector"
+        }
+      ],
+      "evidence": [
+        "raw/0029_guardduty_eu-west-1_list_detectors.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.07
+    },
+    {
+      "id": "MP-02",
+      "title": "Malware scanning covers running workloads",
+      "area": "Malware protection",
+      "status": "FAIL",
+      "description": "In regions with running EC2 instances, GuardDuty Malware Protection for EC2 (EBS_MALWARE_PROTECTION) or Runtime Monitoring is enabled.",
+      "remediation": "Enable Malware Protection for EC2 or Runtime Monitoring in GuardDuty for each region with workloads.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "GuardDuty features",
+          "region": "eu-west-1",
+          "detail": "1 running instance(s), but no malware scanning feature is enabled"
+        }
+      ],
+      "evidence": [
+        "raw/0014_ec2_eu-west-1_describe_instances.json",
+        "raw/0029_guardduty_eu-west-1_list_detectors.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "MP-03",
+      "title": "Inspector scans EC2 instances and container images",
+      "area": "Malware protection",
+      "status": "FAIL",
+      "description": "Amazon Inspector scanning is enabled for EC2 and ECR in each scanned region, so known-vulnerable software is found. Lambda scanning is reported as information.",
+      "remediation": "Activate Amazon Inspector for EC2 and ECR (and Lambda if you use it).",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "Inspector",
+          "region": "eu-west-1",
+          "detail": "not activated for this account"
+        }
+      ],
+      "evidence": [
+        "raw/0030_inspector2_eu-west-1_batch_get_account_status.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.03
+    },
+    {
+      "id": "LG-01",
+      "title": "CloudTrail records all regions",
+      "area": "Logging and monitoring",
+      "status": "FAIL",
+      "description": "At least one multi-region CloudTrail trail exists and is logging, so API activity in every region is kept.",
+      "remediation": "Create a multi-region trail (or an organization trail) that writes to a protected S3 bucket.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "CloudTrail",
+          "region": "global",
+          "detail": "no multi-region trail is logging"
+        }
+      ],
+      "evidence": [
+        "raw/0031_cloudtrail_eu-west-1_describe_trails.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.024
+    },
+    {
+      "id": "LG-02",
+      "title": "CloudTrail log files are validated and encrypted",
+      "area": "Logging and monitoring",
+      "status": "FAIL",
+      "description": "Each trail has log file validation on (so tampering can be detected) and is reported with its encryption setting.",
+      "remediation": "Turn on log file validation for the trail. Use SSE-KMS for the log files if you need key control.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "CloudTrail",
+          "region": "global",
+          "detail": "no trails"
+        }
+      ],
+      "evidence": [],
+      "error": null,
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "LG-03",
+      "title": "VPC flow logs are on",
+      "area": "Logging and monitoring",
+      "status": "FAIL",
+      "description": "Every VPC has at least one active flow log, so blocked and allowed traffic can be investigated later.",
+      "remediation": "Create a flow log for the VPC to CloudWatch Logs or S3 (REJECT only is a cheap start).",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "vpc-1ceb1b3052ff8c8a1 (default)",
+          "region": "eu-west-1",
+          "detail": "no active flow log"
+        }
+      ],
+      "evidence": [
+        "raw/0032_ec2_eu-west-1_describe_vpcs.json",
+        "raw/0033_ec2_eu-west-1_describe_flow_logs.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.005
+    },
+    {
+      "id": "LG-04",
+      "title": "Load balancer access logs are on",
+      "area": "Logging and monitoring",
+      "status": "INFO",
+      "description": "Application and Network Load Balancers write access logs to S3.",
+      "remediation": "Turn on access logs in the load balancer attributes and point them at a log bucket.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INFO": 1,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "INFO",
+          "resource": "elbv2",
+          "region": "eu-west-1",
+          "detail": "no application or network load balancers"
+        }
+      ],
+      "evidence": [
+        "raw/0034_elbv2_eu-west-1_describe_load_balancers.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.28
+    },
+    {
+      "id": "LG-05",
+      "title": "AWS Config is recording",
+      "area": "Logging and monitoring",
+      "status": "FAIL",
+      "description": "An AWS Config recorder is running in each scanned region, keeping a history of resource changes.",
+      "remediation": "Set up AWS Config in the region, recording all supported resource types.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "AWS Config",
+          "region": "eu-west-1",
+          "detail": "no configuration recorder"
+        }
+      ],
+      "evidence": [
+        "raw/0035_config_eu-west-1_describe_configuration_recorders.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.034
+    },
+    {
+      "id": "BK-01",
+      "title": "AWS Backup plans exist where there is data",
+      "area": "Backup and recovery",
+      "status": "FAIL",
+      "description": "Each region with RDS databases or EBS volumes has at least one AWS Backup plan.",
+      "remediation": "Create a backup plan with a schedule and retention that match your recovery needs, and assign resources to it by tag.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "AWS Backup",
+          "region": "eu-west-1",
+          "detail": "no backup plans, but the region has RDS or EBS data"
+        }
+      ],
+      "evidence": [
+        "raw/0013_rds_eu-west-1_describe_db_instances.json",
+        "raw/0036_backup_eu-west-1_list_backup_plans.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.072
+    },
+    {
+      "id": "BK-02",
+      "title": "Databases and instances have an AWS Backup recovery point",
+      "area": "Backup and recovery",
+      "status": "ERROR",
+      "description": "Each RDS instance or cluster and each running EC2 instance appears in AWS Backup's protected resources (it has at least one recovery point). Native RDS automated backups are covered by BK-03.",
+      "remediation": "Assign the resource to a backup plan and check the first backup job finishes.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INFO": 0,
+        "ERROR": 1
+      },
+      "items": [
+        {
+          "status": "ERROR",
+          "resource": "backup:list_protected_resources",
+          "region": "eu-west-1",
+          "detail": "404: Not yet implemented"
+        }
+      ],
+      "evidence": [
+        "raw/0037_backup_eu-west-1_list_protected_resources.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.003
+    },
+    {
+      "id": "BK-03",
+      "title": "RDS automated backups are kept at least 7 days",
+      "area": "Backup and recovery",
+      "status": "FAIL",
+      "description": "RDS instances and Aurora clusters keep automated backups for 7 days or more. Deletion protection is shown too.",
+      "remediation": "Raise BackupRetentionPeriod and turn on deletion protection for production databases.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INFO": 0,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "FAIL",
+          "resource": "instance demo-db",
+          "region": "eu-west-1",
+          "detail": "retention 0 day(s), deletion protection off"
+        }
+      ],
+      "evidence": [
+        "raw/0012_rds_eu-west-1_describe_db_clusters.json",
+        "raw/0013_rds_eu-west-1_describe_db_instances.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "BK-04",
+      "title": "S3 versioning is reviewed",
+      "area": "Backup and recovery",
+      "status": "INFO",
+      "description": "Shows the versioning state of every bucket. Versioning lets deleted or overwritten objects be recovered. Buckets without it are INFO, since some (temporary or log buckets) don't need it.",
+      "remediation": "Turn on versioning, with a lifecycle rule to expire old versions, for buckets that hold data you can't recreate.",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INFO": 1,
+        "ERROR": 0
+      },
+      "items": [
+        {
+          "status": "INFO",
+          "resource": "aec-demo-data",
+          "region": "eu-west-1",
+          "detail": "versioning never enabled"
+        }
+      ],
+      "evidence": [
+        "raw/0038_s3_eu-west-1_get_bucket_versioning.json"
+      ],
+      "error": null,
+      "duration_seconds": 0.002
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# Every AWS API call made by aws-evidence-collector, in order.
+# Columns: call number, UTC time, duration, result, equivalent AWS CLI command, evidence file.
+# A result such as NoSuchBucketPolicy or NoSuchPublicAccessBlockConfiguration means the
+# setting is not configured. That answer is evidence too and is used by the controls.
+
+0001  2026-12-30T09:00:00Z     12ms  OK  aws sts get-caller-identity  -> raw/0001_sts_global_get_caller_identity.json
+0002  2026-12-30T09:00:00Z     12ms  OK  aws iam list-account-aliases  -> raw/0002_iam_global_list_account_aliases.json
+0003  2026-12-30T09:00:00Z     12ms  OK  aws ec2 describe-security-groups --region eu-west-1  -> raw/0003_ec2_eu-west-1_describe_security_groups.json
+0004  2026-12-30T09:00:00Z     12ms  ERROR:NoSuchPublicAccessBlockConfiguration  aws s3control get-public-access-block --account-id 123456789012  -> raw/0004_s3control_global_get_public_access_block.json
+0005  2026-12-30T09:00:00Z     12ms  OK  aws s3api list-buckets --region us-east-1  -> raw/0005_s3_us-east-1_list_buckets.json
+0006  2026-12-30T09:00:00Z     12ms  OK  aws s3api get-bucket-location --bucket aec-demo-data --region us-east-1  -> raw/0006_s3_us-east-1_get_bucket_location.json
+0007  2026-12-30T09:00:00Z     12ms  ERROR:NoSuchPublicAccessBlockConfiguration  aws s3api get-public-access-block --bucket aec-demo-data --region eu-west-1  -> raw/0007_s3_eu-west-1_get_public_access_block.json
+0008  2026-12-30T09:00:00Z     12ms  ERROR:ServerSideEncryptionConfigurationNotFoundError  aws s3api get-bucket-encryption --bucket aec-demo-data --region eu-west-1  -> raw/0008_s3_eu-west-1_get_bucket_encryption.json
+0009  2026-12-30T09:00:00Z     12ms  ERROR:NoSuchBucketPolicy  aws s3api get-bucket-policy --bucket aec-demo-data --region eu-west-1  -> raw/0009_s3_eu-west-1_get_bucket_policy.json
+0010  2026-12-30T09:00:00Z     12ms  OK  aws ec2 get-ebs-encryption-by-default --region eu-west-1  -> raw/0010_ec2_eu-west-1_get_ebs_encryption_by_default.json
+0011  2026-12-30T09:00:00Z     12ms  OK  aws ec2 describe-volumes --region eu-west-1  -> raw/0011_ec2_eu-west-1_describe_volumes.json
+0012  2026-12-30T09:00:00Z     12ms  OK  aws rds describe-db-clusters --region eu-west-1  -> raw/0012_rds_eu-west-1_describe_db_clusters.json
+0013  2026-12-30T09:00:00Z     12ms  OK  aws rds describe-db-instances --region eu-west-1  -> raw/0013_rds_eu-west-1_describe_db_instances.json
+0014  2026-12-30T09:00:00Z     12ms  OK  aws ec2 describe-instances --region eu-west-1  -> raw/0014_ec2_eu-west-1_describe_instances.json
+0015  2026-12-30T09:00:00Z     12ms  ERROR:NotImplementedError  aws ssm describe-instance-information --region eu-west-1  -> raw/0015_ssm_eu-west-1_describe_instance_information.json
+0016  2026-12-30T09:00:00Z     12ms  ERROR:NotImplementedError  aws ssm list-resource-compliance-summaries --filters '[{"Key": "ComplianceType", "Values": ["Patch"], "Type": "EQUAL"}]' --region eu-west-1  -> raw/0016_ssm_eu-west-1_list_resource_compliance_summaries.json
+0017  2026-12-30T09:00:00Z     12ms  ERROR:404  aws inspector2 list-finding-aggregations --aggregation-type ACCOUNT --region eu-west-1  -> raw/0017_inspector2_eu-west-1_list_finding_aggregations.json
+0018  2026-12-30T09:00:00Z     12ms  OK  aws lambda list-functions --region eu-west-1  -> raw/0018_lambda_eu-west-1_list_functions.json
+0019  2026-12-30T09:00:00Z     12ms  OK  aws iam get-account-summary  -> raw/0019_iam_global_get_account_summary.json
+0020  2026-12-30T09:00:00Z     12ms  ERROR:ReportNotPresent  aws iam get-credential-report  -> raw/0020_iam_global_get_credential_report.json
+0021  2026-12-30T09:00:00Z     12ms  OK  aws iam list-users  -> raw/0021_iam_global_list_users.json
+0022  2026-12-30T09:00:00Z     12ms  OK  aws iam get-login-profile --user-name alice  -> raw/0022_iam_global_get_login_profile.json
+0023  2026-12-30T09:00:00Z     12ms  OK  aws iam list-mfa-devices --user-name alice  -> raw/0023_iam_global_list_mfa_devices.json
+0024  2026-12-30T09:00:00Z     12ms  OK  aws iam list-access-keys --user-name alice  -> raw/0024_iam_global_list_access_keys.json
+0025  2026-12-30T09:00:00Z     12ms  OK  aws iam get-access-key-last-used --access-key-id AKIARZPUZDIKJBMBOUK6  -> raw/0025_iam_global_get_access_key_last_used.json
+0026  2026-12-30T09:00:00Z     12ms  OK  aws sso-admin list-instances --region eu-west-1  -> raw/0026_sso-admin_eu-west-1_list_instances.json
+0027  2026-12-30T09:00:00Z     12ms  ERROR:NoSuchEntity  aws iam get-account-password-policy  -> raw/0027_iam_global_get_account_password_policy.json
+0028  2026-12-30T09:00:00Z     12ms  OK  aws iam list-attached-user-policies --user-name alice  -> raw/0028_iam_global_list_attached_user_policies.json
+0029  2026-12-30T09:00:00Z     12ms  OK  aws guardduty list-detectors --region eu-west-1  -> raw/0029_guardduty_eu-west-1_list_detectors.json
+0030  2026-12-30T09:00:00Z     12ms  OK  aws inspector2 batch-get-account-status --account-ids '["123456789012"]' --region eu-west-1  -> raw/0030_inspector2_eu-west-1_batch_get_account_status.json
+0031  2026-12-30T09:00:00Z     12ms  OK  aws cloudtrail describe-trails --include-shadow-trails --region eu-west-1  -> raw/0031_cloudtrail_eu-west-1_describe_trails.json
+0032  2026-12-30T09:00:00Z     12ms  OK  aws ec2 describe-vpcs --region eu-west-1  -> raw/0032_ec2_eu-west-1_describe_vpcs.json
+0033  2026-12-30T09:00:00Z     12ms  OK  aws ec2 describe-flow-logs --region eu-west-1  -> raw/0033_ec2_eu-west-1_describe_flow_logs.json
+0034  2026-12-30T09:00:00Z     12ms  OK  aws elbv2 describe-load-balancers --region eu-west-1  -> raw/0034_elbv2_eu-west-1_describe_load_balancers.json
+0035  2026-12-30T09:00:00Z     12ms  OK  aws config describe-configuration-recorders --region eu-west-1  -> raw/0035_config_eu-west-1_describe_configuration_recorders.json
+0036  2026-12-30T09:00:00Z     12ms  OK  aws backup list-backup-plans --region eu-west-1  -> raw/0036_backup_eu-west-1_list_backup_plans.json
+0037  2026-12-30T09:00:00Z     12ms  ERROR:404  aws backup list-protected-resources --region eu-west-1  -> raw/0037_backup_eu-west-1_list_protected_resources.json
+0038  2026-12-30T09:00:00Z     12ms  OK  aws s3api get-bucket-versioning --bucket aec-demo-data --region eu-west-1  -> raw/0038_s3_eu-west-1_get_bucket_versioning.json

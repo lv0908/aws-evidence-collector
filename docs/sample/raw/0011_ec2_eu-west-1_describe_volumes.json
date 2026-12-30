@@ -1,0 +1,46 @@
+{
+  "call": 11,
+  "service": "ec2",
+  "region": "eu-west-1",
+  "operation": "describe_volumes",
+  "parameters": {},
+  "cli_equivalent": "aws ec2 describe-volumes --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 3,
+  "status": "ok",
+  "used_by_controls": [
+    "SC-05"
+  ],
+  "response": {
+    "Volumes": [
+      {
+        "VolumeType": "gp2",
+        "VolumeId": "vol-ddf108e94af0c5cc5",
+        "Size": 8,
+        "AvailabilityZone": "eu-west-1a",
+        "State": "available",
+        "CreateTime": "2026-12-30T18:19:12+00:00",
+        "Attachments": [],
+        "Encrypted": false
+      },
+      {
+        "VolumeType": "gp2",
+        "VolumeId": "vol-5b587dfdf1d6355ae",
+        "Size": 8,
+        "AvailabilityZone": "eu-west-1a",
+        "State": "in-use",
+        "CreateTime": "2026-12-30T18:19:13+00:00",
+        "Attachments": [
+          {
+            "VolumeId": "vol-5b587dfdf1d6355ae",
+            "InstanceId": "i-c3f784f999390d2a9",
+            "Device": "/dev/sda1",
+            "State": "attached",
+            "AttachTime": "2026-12-30T18:19:13+00:00"
+          }
+        ],
+        "Encrypted": false
+      }
+    ]
+  }
+}

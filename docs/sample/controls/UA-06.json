@@ -1,0 +1,34 @@
+{
+  "id": "UA-06",
+  "title": "People sign in through IAM Identity Center",
+  "area": "User access control",
+  "status": "PASS",
+  "description": "Looks for an IAM Identity Center instance in the scanned regions and counts IAM users, since central sign-in with short-lived credentials is easier to control and review than IAM users.",
+  "remediation": "Set up IAM Identity Center with your identity provider and move people off IAM users.",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "INFO": 1,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "PASS",
+      "resource": "arn:aws:sso:::instance/ssoins-hqymz5t6doksg6or",
+      "region": "eu-west-1",
+      "detail": "IAM Identity Center instance"
+    },
+    {
+      "status": "INFO",
+      "resource": "iam users",
+      "region": "global",
+      "detail": "1 IAM user(s) in the account"
+    }
+  ],
+  "evidence": [
+    "raw/0021_iam_global_list_users.json",
+    "raw/0026_sso-admin_eu-west-1_list_instances.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.022
+}

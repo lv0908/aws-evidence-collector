@@ -1,0 +1,80 @@
+{
+  "call": 3,
+  "service": "ec2",
+  "region": "eu-west-1",
+  "operation": "describe_security_groups",
+  "parameters": {},
+  "cli_equivalent": "aws ec2 describe-security-groups --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 73,
+  "status": "ok",
+  "used_by_controls": [
+    "FW-01",
+    "FW-02",
+    "FW-03"
+  ],
+  "response": {
+    "SecurityGroups": [
+      {
+        "GroupId": "sg-ea82b9c05d8bb0385",
+        "IpPermissionsEgress": [
+          {
+            "IpProtocol": "-1",
+            "UserIdGroupPairs": [],
+            "IpRanges": [
+              {
+                "CidrIp": "0.0.0.0/0"
+              }
+            ],
+            "Ipv6Ranges": [],
+            "PrefixListIds": []
+          }
+        ],
+        "Tags": [],
+        "VpcId": "vpc-1ceb1b3052ff8c8a1",
+        "SecurityGroupArn": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-ea82b9c05d8bb0385",
+        "OwnerId": "123456789012",
+        "GroupName": "default",
+        "Description": "default VPC security group",
+        "IpPermissions": []
+      },
+      {
+        "GroupId": "sg-b97dd5048a6821557",
+        "IpPermissionsEgress": [
+          {
+            "IpProtocol": "-1",
+            "UserIdGroupPairs": [],
+            "IpRanges": [
+              {
+                "CidrIp": "0.0.0.0/0"
+              }
+            ],
+            "Ipv6Ranges": [],
+            "PrefixListIds": []
+          }
+        ],
+        "Tags": [],
+        "VpcId": "vpc-1ceb1b3052ff8c8a1",
+        "SecurityGroupArn": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-b97dd5048a6821557",
+        "OwnerId": "123456789012",
+        "GroupName": "admin",
+        "Description": "too open",
+        "IpPermissions": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 3389,
+            "ToPort": 3389,
+            "UserIdGroupPairs": [],
+            "IpRanges": [
+              {
+                "CidrIp": "0.0.0.0/0"
+              }
+            ],
+            "Ipv6Ranges": [],
+            "PrefixListIds": []
+          }
+        ]
+      }
+    ]
+  }
+}

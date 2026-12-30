@@ -1,0 +1,20 @@
+{
+  "call": 7,
+  "service": "s3",
+  "region": "eu-west-1",
+  "operation": "get_public_access_block",
+  "parameters": {
+    "Bucket": "aec-demo-data"
+  },
+  "cli_equivalent": "aws s3api get-public-access-block --bucket aec-demo-data --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 22,
+  "status": "error",
+  "used_by_controls": [
+    "SC-02"
+  ],
+  "error": {
+    "code": "NoSuchPublicAccessBlockConfiguration",
+    "message": "The public access block configuration was not found"
+  }
+}

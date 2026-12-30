@@ -1,0 +1,27 @@
+{
+  "id": "LG-05",
+  "title": "AWS Config is recording",
+  "area": "Logging and monitoring",
+  "status": "FAIL",
+  "description": "An AWS Config recorder is running in each scanned region, keeping a history of resource changes.",
+  "remediation": "Set up AWS Config in the region, recording all supported resource types.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "AWS Config",
+      "region": "eu-west-1",
+      "detail": "no configuration recorder"
+    }
+  ],
+  "evidence": [
+    "raw/0035_config_eu-west-1_describe_configuration_recorders.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.034
+}

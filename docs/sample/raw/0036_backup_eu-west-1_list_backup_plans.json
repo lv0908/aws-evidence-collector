@@ -1,0 +1,17 @@
+{
+  "call": 36,
+  "service": "backup",
+  "region": "eu-west-1",
+  "operation": "list_backup_plans",
+  "parameters": {},
+  "cli_equivalent": "aws backup list-backup-plans --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 71,
+  "status": "ok",
+  "used_by_controls": [
+    "BK-01"
+  ],
+  "response": {
+    "BackupPlansList": []
+  }
+}

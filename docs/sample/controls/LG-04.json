@@ -1,0 +1,27 @@
+{
+  "id": "LG-04",
+  "title": "Load balancer access logs are on",
+  "area": "Logging and monitoring",
+  "status": "INFO",
+  "description": "Application and Network Load Balancers write access logs to S3.",
+  "remediation": "Turn on access logs in the load balancer attributes and point them at a log bucket.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INFO": 1,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "INFO",
+      "resource": "elbv2",
+      "region": "eu-west-1",
+      "detail": "no application or network load balancers"
+    }
+  ],
+  "evidence": [
+    "raw/0034_elbv2_eu-west-1_describe_load_balancers.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.28
+}

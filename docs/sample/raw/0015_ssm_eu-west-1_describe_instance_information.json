@@ -1,0 +1,18 @@
+{
+  "call": 15,
+  "service": "ssm",
+  "region": "eu-west-1",
+  "operation": "describe_instance_information",
+  "parameters": {},
+  "cli_equivalent": "aws ssm describe-instance-information --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 42,
+  "status": "error",
+  "used_by_controls": [
+    "SU-01"
+  ],
+  "error": {
+    "code": "NotImplementedError",
+    "message": "The describe_instance_information action has not been implemented"
+  }
+}

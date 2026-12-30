@@ -1,0 +1,17 @@
+{
+  "call": 33,
+  "service": "ec2",
+  "region": "eu-west-1",
+  "operation": "describe_flow_logs",
+  "parameters": {},
+  "cli_equivalent": "aws ec2 describe-flow-logs --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 2,
+  "status": "ok",
+  "used_by_controls": [
+    "LG-03"
+  ],
+  "response": {
+    "FlowLogs": []
+  }
+}

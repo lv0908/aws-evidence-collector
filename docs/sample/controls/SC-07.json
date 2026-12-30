@@ -1,0 +1,27 @@
+{
+  "id": "SC-07",
+  "title": "RDS instances are not publicly accessible",
+  "area": "Secure configuration",
+  "status": "FAIL",
+  "description": "No RDS instance has PubliclyAccessible set, so databases have no public endpoint.",
+  "remediation": "Modify the instance to turn off public access and connect through the VPC.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "instance demo-db",
+      "region": "eu-west-1",
+      "detail": "PubliclyAccessible is true"
+    }
+  ],
+  "evidence": [
+    "raw/0013_rds_eu-west-1_describe_db_instances.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.0
+}

@@ -1,0 +1,27 @@
+{
+  "id": "SC-08",
+  "title": "EC2 instances require IMDSv2",
+  "area": "Secure configuration",
+  "status": "FAIL",
+  "description": "Running instances set HttpTokens = required, which blocks the SSRF-style credential theft that IMDSv1 allows.",
+  "remediation": "Set the instance metadata option HttpTokens to required (and in launch templates).",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "i-c3f784f999390d2a9",
+      "region": "eu-west-1",
+      "detail": "HttpTokens is optional (IMDSv1 allowed)"
+    }
+  ],
+  "evidence": [
+    "raw/0014_ec2_eu-west-1_describe_instances.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.005
+}

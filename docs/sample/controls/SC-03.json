@@ -1,0 +1,27 @@
+{
+  "id": "SC-03",
+  "title": "S3 buckets have default encryption",
+  "area": "Secure configuration",
+  "status": "FAIL",
+  "description": "Each bucket encrypts new objects by default (SSE-S3 or SSE-KMS). AWS has applied SSE-S3 to new buckets since January 2023, so a FAIL usually means an old bucket.",
+  "remediation": "Set default encryption on the bucket, with SSE-KMS where you need key control.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "aec-demo-data",
+      "region": "eu-west-1",
+      "detail": "no default encryption"
+    }
+  ],
+  "evidence": [
+    "raw/0008_s3_eu-west-1_get_bucket_encryption.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.002
+}

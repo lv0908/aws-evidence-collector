@@ -1,0 +1,27 @@
+{
+  "id": "SC-01",
+  "title": "S3 Block Public Access is on for the account",
+  "area": "Secure configuration",
+  "status": "FAIL",
+  "description": "All four account-level S3 Block Public Access settings should be on, so no bucket can be made public by mistake.",
+  "remediation": "Turn on all four settings under S3 > Block Public Access settings for this account.",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "account 123456789012",
+      "region": "global",
+      "detail": "account-level Block Public Access is not set"
+    }
+  ],
+  "evidence": [
+    "raw/0004_s3control_global_get_public_access_block.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.059
+}

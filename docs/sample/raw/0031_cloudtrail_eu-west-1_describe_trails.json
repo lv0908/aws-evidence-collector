@@ -1,0 +1,19 @@
+{
+  "call": 31,
+  "service": "cloudtrail",
+  "region": "eu-west-1",
+  "operation": "describe_trails",
+  "parameters": {
+    "includeShadowTrails": true
+  },
+  "cli_equivalent": "aws cloudtrail describe-trails --include-shadow-trails --region eu-west-1",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 23,
+  "status": "ok",
+  "used_by_controls": [
+    "LG-01"
+  ],
+  "response": {
+    "trailList": []
+  }
+}

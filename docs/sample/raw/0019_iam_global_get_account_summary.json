@@ -1,0 +1,52 @@
+{
+  "call": 19,
+  "service": "iam",
+  "region": "global",
+  "operation": "get_account_summary",
+  "parameters": {},
+  "cli_equivalent": "aws iam get-account-summary",
+  "called_at": "2026-12-30T09:00:00Z",
+  "duration_ms": 2,
+  "status": "ok",
+  "used_by_controls": [
+    "UA-01",
+    "UA-02"
+  ],
+  "response": {
+    "SummaryMap": {
+      "GroupPolicySizeQuota": 5120,
+      "InstanceProfilesQuota": 1000,
+      "Policies": 0,
+      "GroupsPerUserQuota": 10,
+      "InstanceProfiles": 0,
+      "AttachedPoliciesPerUserQuota": 10,
+      "Users": 1,
+      "PoliciesQuota": 1500,
+      "Providers": 0,
+      "AccountMFAEnabled": 0,
+      "AccessKeysPerUserQuota": 2,
+      "AssumeRolePolicySizeQuota": 2048,
+      "PolicyVersionsInUseQuota": 10000,
+      "GlobalEndpointTokenVersion": 1,
+      "VersionsPerPolicyQuota": 5,
+      "AttachedPoliciesPerGroupQuota": 10,
+      "PolicySizeQuota": 6144,
+      "Groups": 0,
+      "AccountSigningCertificatesPresent": 0,
+      "UsersQuota": 5000,
+      "ServerCertificatesQuota": 20,
+      "MFADevices": 0,
+      "UserPolicySizeQuota": 2048,
+      "PolicyVersionsInUse": 1,
+      "ServerCertificates": 0,
+      "Roles": 1,
+      "RolesQuota": 1000,
+      "SigningCertificatesPerUserQuota": 2,
+      "MFADevicesInUse": 0,
+      "RolePolicySizeQuota": 10240,
+      "AttachedPoliciesPerRoleQuota": 10,
+      "AccountAccessKeysPresent": 0,
+      "GroupsQuota": 300
+    }
+  }
+}

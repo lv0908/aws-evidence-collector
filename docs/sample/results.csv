@@ -1,0 +1,41 @@
+control_id,area,control,control_status,item_status,region,resource,detail
+FW-01,Firewalls,No admin or database ports open to the internet,FAIL,PASS,eu-west-1,sg-ea82b9c05d8bb0385 (default),no admin ports open to the internet
+FW-01,Firewalls,No admin or database ports open to the internet,FAIL,FAIL,eu-west-1,sg-b97dd5048a6821557 (admin),RDP (3389) open to 0.0.0.0/0
+FW-02,Firewalls,Default security groups block all traffic,FAIL,FAIL,eu-west-1,"sg-ea82b9c05d8bb0385 (default, vpc-1ceb1b3052ff8c8a1)",0 inbound and 1 outbound rule(s)
+FW-03,Firewalls,Other ports open to the internet are reviewed,PASS,PASS,eu-west-1,security groups,no other ports open to the internet
+SC-01,Secure configuration,S3 Block Public Access is on for the account,FAIL,FAIL,global,account 123456789012,account-level Block Public Access is not set
+SC-02,Secure configuration,S3 buckets block public access,FAIL,FAIL,eu-west-1,aec-demo-data,no Block Public Access settings on the bucket or account
+SC-03,Secure configuration,S3 buckets have default encryption,FAIL,FAIL,eu-west-1,aec-demo-data,no default encryption
+SC-04,Secure configuration,S3 buckets refuse unencrypted (HTTP) requests,FAIL,FAIL,eu-west-1,aec-demo-data,"no bucket policy, so HTTP requests are not refused"
+SC-05,Secure configuration,EBS volumes are encrypted,FAIL,FAIL,eu-west-1,EBS encryption by default,off
+SC-05,Secure configuration,EBS volumes are encrypted,FAIL,FAIL,eu-west-1,vol-ddf108e94af0c5cc5,"unencrypted 8 GiB volume, not attached"
+SC-05,Secure configuration,EBS volumes are encrypted,FAIL,FAIL,eu-west-1,vol-5b587dfdf1d6355ae,"unencrypted 8 GiB volume, attached to i-c3f784f999390d2a9"
+SC-06,Secure configuration,RDS storage is encrypted,FAIL,FAIL,eu-west-1,instance demo-db,not encrypted
+SC-07,Secure configuration,RDS instances are not publicly accessible,FAIL,FAIL,eu-west-1,instance demo-db,PubliclyAccessible is true
+SC-08,Secure configuration,EC2 instances require IMDSv2,FAIL,FAIL,eu-west-1,i-c3f784f999390d2a9,HttpTokens is optional (IMDSv1 allowed)
+SU-01,Security update management,EC2 instances are managed by Systems Manager,ERROR,ERROR,eu-west-1,ssm:describe_instance_information,NotImplementedError: The describe_instance_information action has not been implemented
+SU-02,Security update management,Managed instances are patch compliant,ERROR,ERROR,eu-west-1,ssm:list_resource_compliance_summaries,NotImplementedError: The list_resource_compliance_summaries action has not been implemented
+SU-03,Security update management,No critical or high vulnerabilities open longer than 14 days,ERROR,ERROR,eu-west-1,inspector2:list_finding_aggregations,404: Not yet implemented
+SU-04,Security update management,RDS minor version upgrades are automatic,PASS,PASS,eu-west-1,instance demo-db,"postgres 9.3.3, auto minor upgrade on"
+SU-05,Security update management,Lambda functions use supported runtimes,FAIL,FAIL,eu-west-1,legacy,deprecated runtime python3.8
+UA-01,User access control,Root user has MFA,FAIL,FAIL,global,root user,MFA is off
+UA-02,User access control,Root user has no access keys,PASS,PASS,global,root user,no root access keys
+UA-03,User access control,Root user is not used day to day,INFO,INFO,global,credential report,"no current credential report. Run 'aws iam generate-credential-report' and collect again (this tool doesn't generate it, because that is a write call)"
+UA-04,User access control,IAM users with a console password have MFA,FAIL,FAIL,global,user alice,console password without MFA
+UA-05,User access control,IAM user access keys are rotated and in use,FAIL,FAIL,global,user alice key AKIA...OUK6,never used
+UA-06,User access control,People sign in through IAM Identity Center,PASS,PASS,eu-west-1,arn:aws:sso:::instance/ssoins-hqymz5t6doksg6or,IAM Identity Center instance
+UA-06,User access control,People sign in through IAM Identity Center,PASS,INFO,global,iam users,1 IAM user(s) in the account
+UA-07,User access control,Password policy meets the minimum length,FAIL,FAIL,global,password policy,"no policy set, 1 console user(s)"
+UA-08,User access control,No IAM user has admin rights attached directly,FAIL,FAIL,global,user alice,attached: AdministratorAccess
+MP-01,Malware protection,GuardDuty is on in every region,FAIL,FAIL,eu-west-1,GuardDuty,no detector
+MP-02,Malware protection,Malware scanning covers running workloads,FAIL,FAIL,eu-west-1,GuardDuty features,"1 running instance(s), but no malware scanning feature is enabled"
+MP-03,Malware protection,Inspector scans EC2 instances and container images,FAIL,FAIL,eu-west-1,Inspector,not activated for this account
+LG-01,Logging and monitoring,CloudTrail records all regions,FAIL,FAIL,global,CloudTrail,no multi-region trail is logging
+LG-02,Logging and monitoring,CloudTrail log files are validated and encrypted,FAIL,FAIL,global,CloudTrail,no trails
+LG-03,Logging and monitoring,VPC flow logs are on,FAIL,FAIL,eu-west-1,vpc-1ceb1b3052ff8c8a1 (default),no active flow log
+LG-04,Logging and monitoring,Load balancer access logs are on,INFO,INFO,eu-west-1,elbv2,no application or network load balancers
+LG-05,Logging and monitoring,AWS Config is recording,FAIL,FAIL,eu-west-1,AWS Config,no configuration recorder
+BK-01,Backup and recovery,AWS Backup plans exist where there is data,FAIL,FAIL,eu-west-1,AWS Backup,"no backup plans, but the region has RDS or EBS data"
+BK-02,Backup and recovery,Databases and instances have an AWS Backup recovery point,ERROR,ERROR,eu-west-1,backup:list_protected_resources,404: Not yet implemented
+BK-03,Backup and recovery,RDS automated backups are kept at least 7 days,FAIL,FAIL,eu-west-1,instance demo-db,"retention 0 day(s), deletion protection off"
+BK-04,Backup and recovery,S3 versioning is reviewed,INFO,INFO,eu-west-1,aec-demo-data,versioning never enabled

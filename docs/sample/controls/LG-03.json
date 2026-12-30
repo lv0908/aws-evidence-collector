@@ -1,0 +1,28 @@
+{
+  "id": "LG-03",
+  "title": "VPC flow logs are on",
+  "area": "Logging and monitoring",
+  "status": "FAIL",
+  "description": "Every VPC has at least one active flow log, so blocked and allowed traffic can be investigated later.",
+  "remediation": "Create a flow log for the VPC to CloudWatch Logs or S3 (REJECT only is a cheap start).",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INFO": 0,
+    "ERROR": 0
+  },
+  "items": [
+    {
+      "status": "FAIL",
+      "resource": "vpc-1ceb1b3052ff8c8a1 (default)",
+      "region": "eu-west-1",
+      "detail": "no active flow log"
+    }
+  ],
+  "evidence": [
+    "raw/0032_ec2_eu-west-1_describe_vpcs.json",
+    "raw/0033_ec2_eu-west-1_describe_flow_logs.json"
+  ],
+  "error": null,
+  "duration_seconds": 0.005
+}
